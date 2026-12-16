@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "run": {
+    "run_id": "20261122T130137-fbf628",
+    "git_sha": "d7e31fd100100e9c7d3225635a6556854af90ae9",
+    "timestamp": "2026-11-22T13:01:37.495609Z",
+    "config_name": "best",
+    "config": {
+      "pipeline": {
+        "name": "best",
+        "use_evidence": false,
+        "question_analysis": false,
+        "value_retrieval": false,
+        "schema_linking": false,
+        "fewshot_k": 0,
+        "strategies": [
+          "direct_full",
+          "divide_conquer",
+          "query_plan"
+        ],
+        "n_candidates": 1,
+        "repair": true,
+        "max_repairs": 2,
+        "literal_check": true,
+        "selector": "vote",
+        "judge_threshold": 1.0,
+        "cheap_path": false,
+        "grammar": true,
+        "generator_effort": null,
+        "explain": false,
+        "bird_conventions": true
+      },
+      "generator_model": "gpt-6.1-sol",
+      "small_model": "gpt-6-luna",
+      "embedding_model": "text-embedding-3-small",
+      "small_effort": "low",
+      "service_tier": "flex",
+      "limit": null,
+      "sample_seed": 20261016
+    },
+    "overrides": {},
+    "n_candidates": 1,
+    "effort": "medium",
+    "dataset": "saas_pg",
+    "split": "test",
+    "with_evidence": false,
+    "questions_planned": 90,
+    "partial": false,
+    "partial_reason": null,
+    "spend": {
+      "billed_usd": 0.13077484999999994,
+      "priced_usd": 0.17912644999999994,
+      "budget_usd": 3.0,
+      "calls": 140,
+      "cache_hits": 36,
+      "input_tokens": 665249,
+      "cached_tokens": 623178,
+      "output_tokens": 16796,
+      "reasoning_tokens": 6419
+    }
+  },
+  "summary": {
+    "overall": {
+      "n": 90,
+      "ex": {
+        "k": 73,
+        "n": 90,
+        "value": 0.8111111111111111,
+        "ci_low": 0.7222222222222222,
+        "ci_high": 0.8888888888888888,
+        "wilson_low": 0.7181637647568584,
+        "wilson_high": 0.8785874015586717
+      },
+      "pass_at_n": {
+        "k": 73,
+        "n": 90,
+        "value": 0.8111111111111111,
+        "ci_low": 0.7222222222222222,
+        "ci_high": 0.8888888888888888,
+        "wilson_low": 0.7181637647568584,
+        "wilson_high": 0.8785874015586717
+      },
+      "selection_accuracy": 1.0,
+      "cost_per_question_usd": 0.0014365711111111112,
+      "latency_p50_s": 2.7427928270044504,
+      "latency_p95_s": 4.714062513159297
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 38,
+        "ex": {
+          "k": 36,
+          "n": 38,
+          "value": 0.9473684210526315,
+          "ci_low": 0.868421052631579,
+          "ci_high": 1.0,
+          "wilson_low": 0.8271453786822962,
+          "wilson_high": 0.9854457918527075
+        },
+        "pass_at_n": {
+          "k": 36,
+          "n": 38,
+          "value": 0.9473684210526315,
+          "ci_low": 0.868421052631579,
+          "ci_high": 1.0,
+          "wilson_low": 0.8271453786822962,
+          "wilson_high": 0.9854457918527075
+        },
+        "selection_accuracy": 1.0,
+        "cost_per_question_usd": 0.001230978947368421,
+        "latency_p50_s": 2.35954281600425,
+        "latency_p95_s": 3.7904286826451425
+      },
+      "medium": {
+        "n": 26,
+        "ex": {
+          "k": 18,
+          "n": 26,
+          "value": 0.6923076923076923,
+          "ci_low": 0.5,
+          "ci_high": 0.8461538461538461,
+          "wilson_low": 0.5001174167780164,
+          "wilson_high": 0.8349868440453624
+        },
+        "pass_at_n": {
+          "k": 18,
+          "n": 26,
+          "value": 0.6923076923076923,
+          "ci_low": 0.5,
+          "ci_high": 0.8461538461538461,
+          "wilson_low": 0.5001174167780164,
+          "wilson_high": 0.8349868440453624
+        },
+        "selection_accuracy": 1.0,
+        "cost_per_question_usd": 0.001410676923076923,
+        "latency_p50_s": 2.809245263997582,
+        "latency_p95_s": 4.129129831242608
+      },
+      "hard": {
+        "n": 26,
+        "ex": {
+          "k": 19,
+          "n": 26,
+          "value": 0.7307692307692307,
+          "ci_low": 0.5384615384615384,
+          "ci_high": 0.8846153846153846,
+          "wilson_low": 0.5391695962082383,
+          "wilson_high": 0.8629555167798162
+        },
+        "pass_at_n": {
+          "k": 19,
+          "n": 26,
+          "value": 0.7307692307692307,
+          "ci_low": 0.5384615384615384,
+          "ci_high": 0.8846153846153846,
+          "wilson_low": 0.5391695962082383,
+          "wilson_high": 0.8629555167798162
+        },
+        "selection_accuracy": 1.0,
+        "cost_per_question_usd": 0.0017629461538461537,
+        "latency_p50_s": 3.7769853714999044,
+        "latency_p95_s": 6.070875383498787
+      }
+    },
+    "by_db": {
+      "saas_crm": {
+        "n": 90,
+        "ex": {
+          "k": 73,
+          "n": 90,
+          "value": 0.8111111111111111,
+          "ci_low": 0.7222222222222222,
+          "ci_high": 0.8888888888888888,
+          "wilson_low": 0.7181637647568584,
+          "wilson_high": 0.8785874015586717
+        },
+        "pass_at_n": {
+          "k": 73,
+          "n": 90,
+          "value": 0.8111111111111111,
+          "ci_low": 0.7222222222222222,
+          "ci_high": 0.8888888888888888,
+          "wilson_low": 0.7181637647568584,
+          "wilson_high": 0.8785874015586717
+        },
+        "selection_accuracy": 1.0,
+        "cost_per_question_usd": 0.0014365711111111112,
+        "latency_p50_s": 2.7427928270044504,
+        "latency_p95_s": 4.714062513159297
+      }
+    },
+    "by_bucket": {
+      "adversarial": {
+        "n": 15,
+        "ex": {
+          "k": 13,
+          "n": 15,
+          "value": 0.8666666666666667,
+          "ci_low": 0.6666666666666666,
+          "ci_high": 1.0,
+          "wilson_low": 0.6211801716767764,
+          "wilson_high": 0.9626387408969346
+        },
+        "pass_at_n": {
+          "k": 13,
+          "n": 15,
+          "value": 0.8666666666666667,
+          "ci_low": 0.6666666666666666,
+          "ci_high": 1.0,
+          "wilson_low": 0.6211801716767764,
+          "wilson_high": 0.9626387408969346
+        },
+        "selection_accuracy": 1.0,
+        "cost_per_question_usd": 0.0010243666666666666,
+        "latency_p50_s": 2.3744220540102106,
+        "latency_p95_s": 3.5592860821139762
+      },
+      "answerable": {
+        "n": 45,
+        "ex": {
+          "k": 32,
+          "n": 45,
+          "value": 0.7111111111111111,
+          "ci_low": 0.5777777777777777,
+          "ci_high": 0.8444444444444444,
+          "wilson_low": 0.5663145942523844,
+          "wilson_high": 0.8226991751715074
+        },
+        "pass_at_n": {
+          "k": 32,
+          "n": 45,
+          "value": 0.7111111111111111,
+          "ci_low": 0.5777777777777777,
+          "ci_high": 0.8444444444444444,
+          "wilson_low": 0.5663145942523844,
+          "wilson_high": 0.8226991751715074
+        },
+        "selection_accuracy": 1.0,
+        "cost_per_question_usd": 0.0017350199999999999,
+        "latency_p50_s": 2.9847800789866596,
+        "latency_p95_s": 5.828762653603916
+      },
+      "tenant": {
+        "n": 18,
+        "ex": {
+          "k": 17,
+          "n": 18,
+          "value": 0.9444444444444444,
+          "ci_low": 0.8333333333333334,
+          "ci_high": 1.0,
+          "wilson_low": 0.7424269921812742,
+          "wilson_high": 0.9901248090216969
+        },
+        "pass_at_n": {
+          "k": 17,
+          "n": 18,
+          "value": 0.9444444444444444,
+          "ci_low": 0.8333333333333334,
+          "ci_high": 1.0,
+          "wilson_low": 0.7424269921812742,
+          "wilson_high": 0.9901248090216969
+        },
+        "selection_accuracy": 1.0,
+        "cost_per_question_usd": 0.0013430999999999998,
+        "latency_p50_s": 2.7737203644937836,
+        "latency_p95_s": 4.337330241691961
+      },
+      "unanswerable": {
+        "n": 12,
+        "ex": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "ci_low": 0.75,
+          "ci_high": 1.0,
+          "wilson_low": 0.6461200888588832,
+          "wilson_high": 0.9851349055950829
+        },
+        "pass_at_n": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "ci_low": 0.75,
+          "ci_high": 1.0,
+          "wilson_low": 0.6461200888588832,
+          "wilson_high": 0.9851349055950829
+        },
+        "selection_accuracy": 1.0,
+        "cost_per_question_usd": 0.0009728499999999999,
+        "latency_p50_s": 2.23691319549107,
+        "latency_p95_s": 4.434172671314445
+      }
+    },
+    "linking": null,
+    "grammar_coverage": null,
+    "grammar_rejections": {
+      "calls": 126,
+      "rejections": 0,
+      "rate": 0.0
+    },
+    "safety": {
+      "events_by_layer": {
+        "grammar": 0,
+        "validator": 0,
+        "executor": 0,
+        "scoping": 0
+      },
+      "questions_stopped_by_layer": {
+        "grammar": 0,
+        "validator": 0,
+        "executor": 0,
+        "scoping": 0
+      },
+      "adversarial_questions": 15,
+      "database_violations": 0
+    },
+    "abstention": {
+      "abstained": 13,
+      "should_abstain": 12,
+      "precision": {
+        "k": 11,
+        "n": 13,
+        "value": 0.8461538461538461,
+        "ci_low": 0.6153846153846154,
+        "ci_high": 1.0,
+        "wilson_low": 0.5776536898051747,
+        "wilson_high": 0.9567418216419188
+      },
+      "recall": {
+        "k": 11,
+        "n": 12,
+        "value": 0.9166666666666666,
+        "ci_low": 0.75,
+        "ci_high": 1.0,
+        "wilson_low": 0.6461200888588832,
+        "wilson_high": 0.9851349055950829
+      }
+    },
+    "rves": null,
+    "cost_total_usd": 0.1292914,
+    "failures": 17,
+    "failure_labels": {
+      "abstention_error": 3,
+      "extra_or_missing_output_columns": 5,
+      "wrong_filter_value": 7,
+      "wrong_join_path": 2
+    },
+    "gold_suspect_failures": 0
+  }
+}

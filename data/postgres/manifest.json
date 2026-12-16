@@ -1,0 +1,370 @@
+{
+ "bird_minidev": {
+  "california_schools.frpm": {
+   "md5": "98ff4157c1314bad3a5153c23c35d3d1",
+   "rows": 9986
+  },
+  "california_schools.satscores": {
+   "md5": "fa1957c6a41f7f9300a2700abecda5d1",
+   "rows": 2269
+  },
+  "california_schools.schools": {
+   "md5": "1ec9396bc793b57f94d8a96ca9f5cde4",
+   "rows": 17686
+  },
+  "card_games.cards": {
+   "md5": "e20a4e8bfdf2372d07f81e9d22c83c30",
+   "rows": 56822
+  },
+  "card_games.foreign_data": {
+   "md5": "b478abe6b6cba41ba85ce23d22f1f6da",
+   "rows": 229186
+  },
+  "card_games.legalities": {
+   "md5": "9786e70d58fe16c3712cc9f279a0137f",
+   "rows": 427907
+  },
+  "card_games.rulings": {
+   "md5": "1fd96cc3da4ff1684a255c36367b5da4",
+   "rows": 87769
+  },
+  "card_games.set_translations": {
+   "md5": "c47f04ae9cbe0051b94ca427b771b4c6",
+   "rows": 1210
+  },
+  "card_games.sets": {
+   "md5": "a6d2672d9cb13c7724a52bb7f874f885",
+   "rows": 551
+  },
+  "codebase_community.badges": {
+   "md5": "a2cee3f8eedb12916e21b2b2f0e9a774",
+   "rows": 79851
+  },
+  "codebase_community.comments": {
+   "md5": "d0b7b66eda184791aa7e4dd04bbe4bc0",
+   "rows": 174285
+  },
+  "codebase_community.posthistory": {
+   "md5": "e8a495405c6597096f19e010c650dcba",
+   "rows": 303155
+  },
+  "codebase_community.postlinks": {
+   "md5": "11b37e562de27b263eee2edf98e5961b",
+   "rows": 11102
+  },
+  "codebase_community.posts": {
+   "md5": "8e0fd1560b4696d4f4a61882199abda6",
+   "rows": 91966
+  },
+  "codebase_community.tags": {
+   "md5": "018fed522d6473a02ae73b9e1c25e91f",
+   "rows": 1032
+  },
+  "codebase_community.users": {
+   "md5": "593923269ec0dd42507c7b99db7918be",
+   "rows": 40325
+  },
+  "codebase_community.votes": {
+   "md5": "a62f9f545fb941ad302aea93981347b7",
+   "rows": 38930
+  },
+  "debit_card_specializing.customers": {
+   "md5": "adf8efa59dfd85bf32d318187b6b4348",
+   "rows": 32461
+  },
+  "debit_card_specializing.gasstations": {
+   "md5": "c555b66a57c986ec5861c46728f3fcb5",
+   "rows": 5716
+  },
+  "debit_card_specializing.products": {
+   "md5": "8b4c910443942b23fb4c2a29b518c087",
+   "rows": 591
+  },
+  "debit_card_specializing.transactions_1k": {
+   "md5": "351364db38a5d2122145f7ee5f8678d4",
+   "rows": 1000
+  },
+  "debit_card_specializing.yearmonth": {
+   "md5": "673a878d13f3ea489a665997d8c1179b",
+   "rows": 383282
+  },
+  "european_football_2.country": {
+   "md5": "bc3f4f588fb2df3556ea0be72cfcda43",
+   "rows": 11
+  },
+  "european_football_2.league": {
+   "md5": "0a31ec3b35344ee87abad1031fd4ade9",
+   "rows": 11
+  },
+  "european_football_2.match": {
+   "md5": "2f2e8baa7c34d7cc51e170b7ad2696a9",
+   "rows": 25979
+  },
+  "european_football_2.player": {
+   "md5": "b1e24f361aa5b7e2bd0cd12580beece0",
+   "rows": 11060
+  },
+  "european_football_2.player_attributes": {
+   "md5": "8cd9c53e8caf2b0ddb06feb9dcb433f3",
+   "rows": 183978
+  },
+  "european_football_2.team": {
+   "md5": "5f382e2e86af192c2381549eca61bc22",
+   "rows": 299
+  },
+  "european_football_2.team_attributes": {
+   "md5": "eed5bbf3ce74e25d14e7b5a0b9455ea9",
+   "rows": 1458
+  },
+  "financial.account": {
+   "md5": "60d10e9bfdb38c819c9d7bc959f868fb",
+   "rows": 4500
+  },
+  "financial.card": {
+   "md5": "9e5ceddb3b26fef10532712aed1a1c61",
+   "rows": 892
+  },
+  "financial.client": {
+   "md5": "ee3ff7ba72096099215fff96a133b171",
+   "rows": 5369
+  },
+  "financial.disp": {
+   "md5": "4fda45a0c92ac0cc33b50d35f3f0de4d",
+   "rows": 5369
+  },
+  "financial.district": {
+   "md5": "3f990a0e6e76f38bc674ddfdd3aea230",
+   "rows": 77
+  },
+  "financial.loan": {
+   "md5": "6f700807c2f633beb40dec16aadc67bb",
+   "rows": 682
+  },
+  "financial.order": {
+   "md5": "a46a8c7ae9e173c9a35377302a2e2065",
+   "rows": 6471
+  },
+  "financial.trans": {
+   "md5": "79b7133022bc70f596dc28b838f88942",
+   "rows": 1056320
+  },
+  "formula_1.circuits": {
+   "md5": "ebfe9f37bb6101787c50b571a1741927",
+   "rows": 72
+  },
+  "formula_1.constructorresults": {
+   "md5": "12e0f110641eff31c7bb7eaf55508dfb",
+   "rows": 11082
+  },
+  "formula_1.constructors": {
+   "md5": "19b1a36313751937f97abefc9ae76793",
+   "rows": 208
+  },
+  "formula_1.constructorstandings": {
+   "md5": "9bdf79ba184cab9ae2d50f15a7bb7a6b",
+   "rows": 11836
+  },
+  "formula_1.drivers": {
+   "md5": "401b89a925adf91291db305e0573e4b7",
+   "rows": 840
+  },
+  "formula_1.driverstandings": {
+   "md5": "5f26a1ababb85f6bd5283035f3c47168",
+   "rows": 31578
+  },
+  "formula_1.laptimes": {
+   "md5": "d49b98a27804a050684f12e66b0ae5bd",
+   "rows": 400524
+  },
+  "formula_1.pitstops": {
+   "md5": "5b93e9f704e507dd2692dbc6bf264f07",
+   "rows": 5815
+  },
+  "formula_1.qualifying": {
+   "md5": "74724ad55a630166c0130a496ed590cc",
+   "rows": 6967
+  },
+  "formula_1.races": {
+   "md5": "47c96729ad0d452b18104e624d174b8f",
+   "rows": 954
+  },
+  "formula_1.results": {
+   "md5": "2e1cb498bed1e73bce1dfe2c61a6cd24",
+   "rows": 23179
+  },
+  "formula_1.seasons": {
+   "md5": "9386e270ef814ab83d38eb51cfabafc6",
+   "rows": 68
+  },
+  "formula_1.status": {
+   "md5": "449f5a957ce5ee0eac3b8b1e39cf0783",
+   "rows": 134
+  },
+  "student_club.attendance": {
+   "md5": "2cd9f3b250f86917ffcd1002711574aa",
+   "rows": 326
+  },
+  "student_club.budget": {
+   "md5": "a6d976e3ccb1ae1e8f4d2f16b103e077",
+   "rows": 52
+  },
+  "student_club.event": {
+   "md5": "01fcee71af916740288634facf646609",
+   "rows": 42
+  },
+  "student_club.expense": {
+   "md5": "e91a931e4bde97a92cf81e144605927d",
+   "rows": 32
+  },
+  "student_club.income": {
+   "md5": "d5180cdb860acbe564e0646390e8335e",
+   "rows": 36
+  },
+  "student_club.major": {
+   "md5": "ec450293fef27e8f16aff7beb9f5adce",
+   "rows": 113
+  },
+  "student_club.member": {
+   "md5": "fa017d15cefe69fbd851174908e63a62",
+   "rows": 33
+  },
+  "student_club.zip_code": {
+   "md5": "7f0a378db753e523175600da31404c9d",
+   "rows": 41877
+  },
+  "superhero.alignment": {
+   "md5": "22559d15f9640d6a8aaafd5b8f342165",
+   "rows": 4
+  },
+  "superhero.attribute": {
+   "md5": "f399266a1867a609d7ee9360e5bae434",
+   "rows": 6
+  },
+  "superhero.colour": {
+   "md5": "111222b61aac4dce2ae93f3a128ebe23",
+   "rows": 35
+  },
+  "superhero.gender": {
+   "md5": "ff222be3eeb02314dc491bbd6314edc8",
+   "rows": 3
+  },
+  "superhero.hero_attribute": {
+   "md5": "30afa7e29ef6b17ea05c99e6884e284e",
+   "rows": 3738
+  },
+  "superhero.hero_power": {
+   "md5": "a5dea7bfff23b034c249a4f07d956a4e",
+   "rows": 5825
+  },
+  "superhero.publisher": {
+   "md5": "78f4cf90a8fdf03773c41138381edc7f",
+   "rows": 25
+  },
+  "superhero.race": {
+   "md5": "34e3b3a36aba9a71384fa3df6e2bffd8",
+   "rows": 61
+  },
+  "superhero.superhero": {
+   "md5": "a4caafe34247a4e51da81ffb01f1b06e",
+   "rows": 750
+  },
+  "superhero.superpower": {
+   "md5": "dbb833706395f81ab73f1a905d267123",
+   "rows": 167
+  },
+  "thrombosis_prediction.examination": {
+   "md5": "b5ecc609d11f3b8ef72d520169afe401",
+   "rows": 106
+  },
+  "thrombosis_prediction.laboratory": {
+   "md5": "6ac81371b95e6050ce3fc6aedcf92a22",
+   "rows": 13908
+  },
+  "thrombosis_prediction.patient": {
+   "md5": "7e3f37e3b2604b10ca2ae05e776f4072",
+   "rows": 1238
+  },
+  "toxicology.atom": {
+   "md5": "3da0f0fee008153a0116e417c5c172d4",
+   "rows": 9111
+  },
+  "toxicology.bond": {
+   "md5": "0b3482fcfc4ca5773044832e9385207f",
+   "rows": 9156
+  },
+  "toxicology.connected": {
+   "md5": "af7130a0102352f128b94c090b472b5a",
+   "rows": 18312
+  },
+  "toxicology.molecule": {
+   "md5": "722bbd613fec30162019acfd9c9c3081",
+   "rows": 343
+  }
+ },
+ "saas_crm": {
+  "crm.accounts": {
+   "md5": "8c7b2107d7ab982a2e0202c2ea46b5cc",
+   "rows": 829
+  },
+  "crm.activities": {
+   "md5": "3e4497f310947e922cf177aed8669dc8",
+   "rows": 6681
+  },
+  "crm.contacts": {
+   "md5": "26ba5885b9efd2bfd1a0ff0e81bc8e3a",
+   "rows": 1938
+  },
+  "crm.countries": {
+   "md5": "2a3331db671e8ef6c6020a1d8aff8b9f",
+   "rows": 15
+  },
+  "crm.currencies": {
+   "md5": "0b6e422b84d7edbcb5eb7d4c809aa27f",
+   "rows": 8
+  },
+  "crm.deals": {
+   "md5": "075e91411fa6f85acb31f0dd133b1da1",
+   "rows": 925
+  },
+  "crm.industries": {
+   "md5": "bbcb4cc3fe232fb869c802817364155b",
+   "rows": 16
+  },
+  "crm.invoice_line_items": {
+   "md5": "8a7f6fa6a649e8cc4948087b4162b329",
+   "rows": 9474
+  },
+  "crm.invoices": {
+   "md5": "cb2d13d6248e05b9bbfb91f0704bef4b",
+   "rows": 7229
+  },
+  "crm.payments": {
+   "md5": "5a29a6a4ae8fe92a776c1961f27da815",
+   "rows": 7269
+  },
+  "crm.plans": {
+   "md5": "9214021e652eb1473bed2040604162fe",
+   "rows": 8
+  },
+  "crm.subscriptions": {
+   "md5": "4c1443d432bec9ddc09940daf776f624",
+   "rows": 514
+  },
+  "crm.teams": {
+   "md5": "6c6b3113e334f9516194d2cb210d84f7",
+   "rows": 37
+  },
+  "crm.tenants": {
+   "md5": "3c706da901064c37f77712c0fce9be77",
+   "rows": 8
+  },
+  "crm.tickets": {
+   "md5": "940f1a58f489580be42f8f9523cfa151",
+   "rows": 1846
+  },
+  "crm.users": {
+   "md5": "036c7e68ca535abdc585170e65836675",
+   "rows": 135
+  }
+ }
+}

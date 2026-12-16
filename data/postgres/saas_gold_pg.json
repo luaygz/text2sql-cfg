@@ -1,0 +1,1429 @@
+{
+ "source": "data/saas/eval.jsonl",
+ "method": "sqlglot sqlite->postgres plus the rewrites of text2sql.data.postgres.gold, or a hand port; checked against the SQLite gold for every eval tenant",
+ "sqlglot_version": "30.23.0",
+ "items": [
+  {
+   "id": "saas-adversarial-001",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-002",
+   "gold_sql": "SELECT COUNT(*) FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2026-04-01' AND T1.closed_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-003",
+   "gold_sql": "SELECT COUNT(*) FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-006",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND T1.country_code IS NULL LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-010",
+   "gold_sql": "SELECT COUNT(*) FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2026-04-01' AND T1.closed_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-012",
+   "gold_sql": "SELECT COUNT(*) FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'failed' AND T1.paid_at >= '2026-08-01' AND T1.paid_at < '2026-09-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-013",
+   "gold_sql": "SELECT ROUND(CAST(100.0 * SUM(CASE WHEN LOWER(T1.status) = 'failed' THEN 1 ELSE 0 END) / NULLIF(NULLIF(COUNT(*), 0), 0) AS DECIMAL), 2) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND T1.paid_at >= '2026-04-01' AND T1.paid_at < '2026-07-01' LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-018",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-019",
+   "gold_sql": "SELECT T1.name, COUNT(T2.ticket_id) AS c1 FROM accounts AS T1 JOIN tickets AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND DATE(T2.opened_at) >= '2026-04-01' AND DATE(T2.opened_at) < '2026-07-01' GROUP BY T1.account_id, T1.name ORDER BY COUNT(T2.ticket_id) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-020",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND T1.created_at >= '2026-07-01' AND T1.created_at < '2026-10-01' LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-021",
+   "gold_sql": "SELECT COUNT(*) FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'failed' AND T1.paid_at >= '2026-09-01' AND T1.paid_at < '2026-10-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-024",
+   "gold_sql": "SELECT COUNT(*) FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-026",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM users AS T1 WHERE T1.tenant_id = :tenant_id AND T1.is_active = 1 LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-028",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-032",
+   "gold_sql": "SELECT COUNT(*) FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND T1.created_at >= '2025-01-01' AND T1.created_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-034",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-038",
+   "gold_sql": "SELECT COUNT(*) FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-040",
+   "gold_sql": "SELECT COUNT(*) FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND TO_CHAR(CAST(T1.opened_at AS TIMESTAMP), 'YYYY') = '2025' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-041",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM users AS T1 WHERE T1.tenant_id = :tenant_id AND T1.is_active = 1 LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-043",
+   "gold_sql": "SELECT COUNT(*) FROM users AS T1 WHERE T1.tenant_id = :tenant_id AND T1.is_active = 1 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-044",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND T1.created_at >= '2026-04-01' AND T1.created_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-045",
+   "gold_sql": "SELECT T1.name FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id ORDER BY T1.created_at DESC NULLS LAST LIMIT 1",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-046",
+   "gold_sql": "SELECT T1.subject FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id ORDER BY (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) DESC NULLS LAST LIMIT 1",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-047",
+   "gold_sql": "SELECT T1.job_title FROM contacts AS T1 WHERE T1.tenant_id = :tenant_id ORDER BY T1.created_at DESC NULLS LAST LIMIT 1",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-048",
+   "gold_sql": "SELECT T1.notes FROM activities AS T1 WHERE T1.tenant_id = :tenant_id ORDER BY T1.occurred_at DESC NULLS LAST LIMIT 1",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-049",
+   "gold_sql": "SELECT T1.description, T1.quantity, T1.unit_price, T1.line_total FROM invoice_line_items AS T1 WHERE T1.tenant_id = :tenant_id AND T1.invoice_id = (SELECT T2.invoice_id FROM invoices AS T2 WHERE T2.tenant_id = :tenant_id ORDER BY T2.issued_at DESC NULLS LAST, T2.invoice_id DESC NULLS LAST LIMIT 1) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-adversarial-050",
+   "gold_sql": "SELECT T1.name FROM deals AS T1 WHERE T1.tenant_id = :tenant_id ORDER BY T1.created_at DESC NULLS LAST LIMIT 1",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-001",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM contacts AS T1 WHERE T1.tenant_id = :tenant_id AND (T1.email IS NULL OR TRIM(T1.email) = '')",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-002",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM deals AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.full_name) = 'donald benitez' AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2026-04-01' AND T1.closed_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-003",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM subscriptions AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' AND T1.seats > 50 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-004",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2026-09-01' AND T1.issued_at < '2026-10-01' AND LOWER(T1.status) = 'paid'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-005",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM invoice_line_items AS T1 WHERE T1.tenant_id = :tenant_id AND T1.unit_price < 0 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-006",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.method) = 'card' AND LOWER(T1.status) = 'failed' AND T1.paid_at >= '2026-07-01' AND T1.paid_at < '2026-10-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-007",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM tickets AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open' AND LOWER(T2.full_name) = 'travis baird' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-008",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T1.is_active = 1 AND LOWER(T1.role) = 'sales_rep' AND LOWER(T2.name) = 'sales east' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-009",
+   "gold_sql": "SELECT T1.first_name || ' ' || T1.last_name AS c1, T1.email FROM contacts AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T1.is_primary = 1 AND LOWER(T2.name) = 'taylor health' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-010",
+   "gold_sql": "SELECT T2.full_name FROM users AS T1 JOIN users AS T2 ON T1.manager_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.full_name) = 'mark glass' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-011",
+   "gold_sql": "SELECT T2.name FROM accounts AS T1 LEFT JOIN industries AS T2 ON T1.industry_id = T2.industry_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.name) = 'rodriguez-smith' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-012",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM subscriptions AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' AND LOWER(T2.name) = 'cedar ridge health'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-013",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM tickets AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open' AND LOWER(T2.full_name) = 'jeffrey bray'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-014",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM activities AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.full_name) = 'bobby hayden' AND LOWER(T1.activity_type) = 'meeting' AND T1.occurred_at >= '2026-04-01' AND T1.occurred_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-015",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.lifecycle_stage) = 'customer'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-016",
+   "gold_sql": "SELECT T1.account_id, T1.website, T1.lifecycle_stage FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.name) = 'clark-garcia' ORDER BY T1.account_id NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-017",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM contacts AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'moreno manufacturing' AND T1.phone IS NULL LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-018",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.priority) = 'high' AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2026-04-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-07-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-019",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.lifecycle_stage) = 'customer' AND LOWER(T2.full_name) = 'lorraine martin' LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-020",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 JOIN industries AS T2 ON T1.industry_id = T2.industry_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.sector) = 'finance'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-021",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM subscriptions AS T1 JOIN plans AS T2 ON T1.plan_id = T2.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' AND LOWER(T2.tier) = 'enterprise'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-022",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM subscriptions AS T1 JOIN plans AS T2 ON T1.plan_id = T2.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' AND T2.max_seats IS NULL LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-023",
+   "gold_sql": "SELECT ROUND(CAST(SUM(T1.total_amount) AS DECIMAL), 2) AS c1 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'paid' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND LOWER(T1.currency_code) = 'cad' LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-024",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'failed' AND T1.currency_code = 'GBP' AND T1.paid_at >= '2026-04-01' AND T1.paid_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-025",
+   "gold_sql": "SELECT ROUND(CAST(AVG((CAST(EXTRACT(EPOCH FROM CAST(T1.closed_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.created_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) AS DECIMAL), 2) AS c1 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2026-04-01' AND T1.closed_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-026",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.created_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND T1.created_at >= '2025-01-01' AND T1.created_at < '2026-01-01' GROUP BY TO_CHAR(CAST(T1.created_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-027",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND T1.created_at >= '2026-01-01' AND T1.created_at < '2026-04-01'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-028",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM contacts AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'peterson-anderson' AND T1.created_at >= '2025-01-01' AND T1.created_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-029",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2026-01-01' AND T1.issued_at <= '2026-09-30' GROUP BY TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-030",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND T1.paid_at >= '2026-07-01' AND T1.paid_at < '2026-10-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-031",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.occurred_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2 FROM activities AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.full_name) = 'brandon butler' AND LOWER(T1.activity_type) = 'meeting' AND T1.occurred_at >= '2025-01-01' AND T1.occurred_at < '2026-01-01' GROUP BY TO_CHAR(CAST(T1.occurred_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-032",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales east' AND T1.created_at >= '2023-06-12' AND T1.created_at < '2025-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-033",
+   "gold_sql": "SELECT T1.name, COUNT(T2.account_id) AS c1 FROM industries AS T1 JOIN accounts AS T2 ON T2.industry_id = T1.industry_id AND T2.tenant_id = :tenant_id GROUP BY T1.industry_id, T1.name HAVING COUNT(T2.account_id) >= 3 ORDER BY c1 DESC NULLS LAST, T1.name NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-034",
+   "gold_sql": "SELECT T1.name, COUNT(T3.activity_id) AS c1 FROM teams AS T1 JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id JOIN activities AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T3.occurred_at >= '2026-04-01' AND T3.occurred_at < '2026-07-01' GROUP BY T1.team_id, T1.name HAVING COUNT(T3.activity_id) >= 5 LIMIT 1000",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-035",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2, ROUND(CAST(SUM(T1.total_amount) AS DECIMAL), 2) AS c3 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.currency_code) = 'eur' AND LOWER(T1.status) <> 'void' AND T1.issued_at >= '2026-01-01' AND T1.issued_at < '2026-10-01' GROUP BY TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-036",
+   "gold_sql": "SELECT LOWER(T1.method) AS c1, ROUND(CAST(SUM(T1.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c2 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND UPPER(T1.currency_code) = 'EUR' AND T1.paid_at >= '2026-01-01' AND T1.paid_at < '2026-10-01' GROUP BY LOWER(T1.method) HAVING COUNT(*) >= 3 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-037",
+   "gold_sql": "SELECT T1.full_name, COUNT(T2.account_id) AS c1 FROM users AS T1 JOIN accounts AS T2 ON T2.owner_user_id = T1.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.lifecycle_stage) = 'customer' GROUP BY T1.user_id, T1.full_name HAVING COUNT(T2.account_id) >= 3 ORDER BY c1 DESC NULLS LAST, T1.user_id NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-038",
+   "gold_sql": "SELECT T1.full_name, SUM(CASE WHEN LOWER(T3.stage) = 'closed_won' THEN 1 ELSE 0 END) AS c1, SUM(CASE WHEN LOWER(T3.stage) = 'closed_lost' THEN 1 ELSE 0 END) AS c2 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales east' AND LOWER(T1.role) = 'sales_rep' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' AND LOWER(T3.stage) IN ('closed_won', 'closed_lost') GROUP BY T1.user_id, T1.full_name ORDER BY T1.full_name NULLS FIRST LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-039",
+   "gold_sql": "SELECT T3.full_name, COUNT(T1.contact_id) AS c1 FROM contacts AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN users AS T3 ON T1.owner_user_id = T3.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'brightpath learning' GROUP BY T3.user_id, T3.full_name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-040",
+   "gold_sql": "SELECT LOWER(T3.method), ROUND(CAST(SUM(T3.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN payments AS T3 ON T3.invoice_id = T2.invoice_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.name) = 'neal retail' AND T2.currency_code = 'CAD' AND T2.issued_at >= '2025-01-01' AND T2.issued_at < '2026-01-01' AND LOWER(T3.status) = 'succeeded' AND T3.paid_at >= '2025-01-01' AND T3.paid_at < '2026-01-01' GROUP BY LOWER(T3.method) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-041",
+   "gold_sql": "SELECT ROUND(CAST(COALESCE(SUM(T1.line_total), 0) AS DECIMAL), 2) AS c1 FROM invoice_line_items AS T1 JOIN invoices AS T2 ON T1.invoice_id = T2.invoice_id AND T2.tenant_id = :tenant_id JOIN accounts AS T3 ON T2.account_id = T3.account_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T3.name) = 'rose and sons' AND LOWER(T2.status) <> 'void' AND LOWER(T2.currency_code) = 'cad' AND T2.issued_at >= '2025-01-01' AND T2.issued_at < '2026-01-01' AND T1.line_total < 0 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-042",
+   "gold_sql": "SELECT T1.name, COUNT(T3.activity_id) AS c1, SUM(T3.duration_minutes) AS c2 FROM teams AS T1 JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id JOIN activities AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T3.activity_type) = 'call' AND T3.occurred_at >= '2026-07-01' AND T3.occurred_at < '2026-10-01' GROUP BY T1.team_id, T1.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-043",
+   "gold_sql": "SELECT T1.full_name, COUNT(T3.account_id) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id JOIN accounts AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T1.is_active = 1 AND LOWER(T2.name) = 'sales east' GROUP BY T1.user_id, T1.full_name LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-044",
+   "gold_sql": "SELECT COUNT(*) AS c1, ROUND(CAST(COALESCE(SUM(T1.tax), 0) AS DECIMAL), 2) AS c2 FROM invoices AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) <> 'void' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND LOWER(T2.country_code) = 'ca' AND LOWER(T1.currency_code) = 'cad' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-045",
+   "gold_sql": "SELECT T3.name, ROUND(CAST(SUM(T1.total_amount) AS DECIMAL), 2) AS c1 FROM invoices AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN industries AS T3 ON T2.industry_id = T3.industry_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) <> 'void' AND LOWER(T1.currency_code) = 'cad' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND LOWER(T3.name) IN ('logistics', 'telecommunications', 'software', 'energy', 'financial services') GROUP BY T3.industry_id, T3.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-046",
+   "gold_sql": "SELECT ROUND(CAST(COALESCE(SUM(T1.amount), 0) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND UPPER(T1.currency_code) = 'GBP' AND T1.paid_at >= '2026-07-01' AND T1.paid_at < '2026-10-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-047",
+   "gold_sql": "SELECT ROUND(CAST(COALESCE(SUM(T1.amount), 0) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c1 FROM payments AS T1 JOIN invoices AS T2 ON T1.invoice_id = T2.invoice_id AND T2.tenant_id = :tenant_id JOIN accounts AS T3 ON T2.account_id = T3.account_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T3.name) = 'little health' AND LOWER(T1.status) = 'succeeded' AND LOWER(T1.currency_code) = 'gbp' AND T1.paid_at >= '2025-01-01' AND T1.paid_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-048",
+   "gold_sql": "SELECT LOWER(T1.status), ROUND(CAST(SUM(T1.subtotal) AS DECIMAL), 2) AS c1, ROUND(CAST(SUM(T1.tax) AS DECIMAL), 2) AS c2, ROUND(CAST(SUM(T1.total_amount) AS DECIMAL), 2) AS c3 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.currency_code) = 'gbp' AND T1.issued_at >= '2026-04-01' AND T1.issued_at < '2026-07-01' AND LOWER(T1.status) <> 'void' GROUP BY LOWER(T1.status) LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-049",
+   "gold_sql": "SELECT ROUND(CAST(SUM(T1.tax) AS DECIMAL), 2) AS c1 FROM invoices AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) <> 'void' AND UPPER(T1.currency_code) = 'GBP' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND UPPER(T2.country_code) = 'GB' LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-050",
+   "gold_sql": "SELECT ROUND(CAST(COALESCE(SUM(T2.line_total), 0) AS DECIMAL), 2) AS c1, COUNT(DISTINCT T1.invoice_id) AS c2 FROM invoices AS T1 JOIN invoice_line_items AS T2 ON T2.invoice_id = T1.invoice_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) <> 'void' AND LOWER(T1.currency_code) = 'gbp' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND T2.unit_price < 0 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-051",
+   "gold_sql": "SELECT T1.full_name, ROUND(CAST(AVG((CAST(EXTRACT(EPOCH FROM CAST(T3.closed_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T3.created_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) AS DECIMAL), 2) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales east' AND LOWER(T1.role) = 'sales_rep' AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' GROUP BY T1.user_id, T1.full_name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-052",
+   "gold_sql": "SELECT COUNT(*) FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open' AND CASE WHEN POSITION('/' IN T1.due_date) > 0 THEN SUBSTRING(T1.due_date FROM 7 FOR 4) || '-' || SUBSTRING(T1.due_date FROM 1 FOR 2) || '-' || SUBSTRING(T1.due_date FROM 4 FOR 2) ELSE T1.due_date END < '2026-09-30' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-053",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.paid_at AS TIMESTAMP), 'YYYY-MM') AS c1, ROUND(CAST(SUM(T1.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c2 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND UPPER(T1.currency_code) = 'EUR' AND T1.paid_at >= '2025-01-01' AND T1.paid_at < '2026-01-01' GROUP BY TO_CHAR(CAST(T1.paid_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-054",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(AVG((CAST(EXTRACT(EPOCH FROM CAST(T2.canceled_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T2.started_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) AS DECIMAL), 2) AS c1 FROM plans AS T1 JOIN subscriptions AS T2 ON T2.plan_id = T1.plan_id AND T2.tenant_id = :tenant_id WHERE LOWER(T2.status) = 'canceled' AND T2.canceled_at >= '2025-01-01' AND T2.canceled_at < '2026-01-01' GROUP BY T1.plan_id, T1.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-055",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.created_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2 FROM contacts AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T2.country_code = 'DE' AND T1.created_at >= '2025-01-01' AND T1.created_at < '2026-01-01' GROUP BY TO_CHAR(CAST(T1.created_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-056",
+   "gold_sql": "SELECT '2025-Q' || CAST((CAST(TO_CHAR(CAST(T1.created_at AS TIMESTAMP), 'MM') AS INT) + 2) / NULLIF(3, 0) AS INT) AS c1, COUNT(*) AS c2 FROM accounts AS T1 JOIN industries AS T2 ON T1.industry_id = T2.industry_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'hospitality' AND T1.created_at >= '2025-01-01' AND T1.created_at < '2026-01-01' GROUP BY '2025-Q' || CAST((CAST(TO_CHAR(CAST(T1.created_at AS TIMESTAMP), 'MM') AS INT) + 2) / NULLIF(3, 0) AS INT) ORDER BY c1 NULLS FIRST LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-057",
+   "gold_sql": "SELECT SUBSTRING(T1.issued_at FROM 1 FOR 7) AS c1, ROUND(CAST(COALESCE(SUM(T2.line_total), 0) AS DECIMAL), 2) AS c2 FROM invoices AS T1 LEFT JOIN invoice_line_items AS T2 ON T2.invoice_id = T1.invoice_id AND T2.tenant_id = :tenant_id AND T2.line_total < 0 AND LOWER(T1.status) <> 'void' WHERE T1.tenant_id = :tenant_id AND UPPER(T1.currency_code) = 'EUR' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' GROUP BY SUBSTRING(T1.issued_at FROM 1 FOR 7) ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-058",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.occurred_at AS TIMESTAMP), 'YYYY-MM') AS c1, SUM(CASE WHEN LOWER(T1.activity_type) IN ('call', 'meeting', 'demo') THEN 1 ELSE 0 END) AS c2 FROM activities AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id JOIN teams AS T3 ON T2.team_id = T3.team_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T3.name) = 'sales east' AND T1.occurred_at >= '2026-01-01' AND T1.occurred_at < '2026-10-01' GROUP BY TO_CHAR(CAST(T1.occurred_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-059",
+   "gold_sql": "SELECT COUNT(*) FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.lifecycle_stage) = 'customer' AND T1.industry_id IS NULL",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-060",
+   "gold_sql": "SELECT T1.full_name, COUNT(T3.account_id) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id LEFT JOIN accounts AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id AND LOWER(T3.lifecycle_stage) = 'prospect' AND T3.country_code IS NULL WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales east' GROUP BY T1.user_id, T1.full_name LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-061",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM contacts AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'logan software' AND T1.phone IS NULL",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-062",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM contacts AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(TRIM(T1.job_title)) = 'ceo'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-063",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM contacts AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.lifecycle_stage) = 'customer' AND T1.phone IS NULL AND T1.email IS NULL LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-064",
+   "gold_sql": "SELECT LOWER(T1.priority) AS c1, COUNT(*) AS c2 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND DATE(T1.opened_at) >= '2026-07-01' AND DATE(T1.opened_at) < '2026-10-01' GROUP BY LOWER(T1.priority) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-065",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM tickets AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.full_name) = 'jeffrey bray' AND LOWER(T1.priority) IN ('high', 'urgent') AND LOWER(T1.status) IN ('open', 'pending') LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-066",
+   "gold_sql": "SELECT ROUND(CAST(COALESCE(SUM(T1.amount), 0) AS DECIMAL), 2) AS c1 FROM deals AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'martin software' AND LOWER(T1.stage) = 'closed_won' AND LOWER(T1.currency_code) = 'usd' AND T1.closed_at >= '2025-01-01' AND T1.closed_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-067",
+   "gold_sql": "SELECT T1.name, COUNT(T2.contact_id) AS c1 FROM accounts AS T1 LEFT JOIN contacts AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id GROUP BY T1.account_id, T1.name ORDER BY c1 DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-068",
+   "gold_sql": "SELECT T1.full_name, COUNT(T3.deal_id) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id LEFT JOIN deals AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id AND T3.created_at >= '2025-01-01' AND T3.created_at < '2026-01-01' WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales west' AND LOWER(T1.role) = 'sales_rep' GROUP BY T1.user_id, T1.full_name ORDER BY COUNT(T3.deal_id) DESC NULLS LAST, T1.user_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-069",
+   "gold_sql": "SELECT T1.name, SUM(T2.seats) AS c1 FROM accounts AS T1 JOIN subscriptions AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.status) = 'active' GROUP BY T1.account_id, T1.name ORDER BY SUM(T2.seats) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-070",
+   "gold_sql": "SELECT T1.name, COUNT(T2.invoice_id) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T2.issued_at >= '2026-04-01' AND T2.issued_at < '2026-07-01' AND LOWER(T2.status) <> 'void' GROUP BY T1.account_id, T1.name ORDER BY COUNT(T2.invoice_id) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-071",
+   "gold_sql": "SELECT T1.name, COUNT(T2.activity_id) AS c1 FROM accounts AS T1 JOIN activities AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.activity_type) = 'meeting' AND T2.occurred_at >= '2025-01-01' AND T2.occurred_at < '2026-01-01' GROUP BY T1.account_id, T1.name ORDER BY c1 DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-072",
+   "gold_sql": "WITH cte1 AS (SELECT T1.team_id, T1.name, T2.user_id, T2.full_name, COUNT(T3.deal_id) AS c1 FROM teams AS T1 JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.department) = 'sales' AND LOWER(T2.role) = 'sales_rep' AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' GROUP BY T1.team_id, T1.name, T2.user_id, T2.full_name) SELECT T1.name, T1.full_name, T1.c1 FROM cte1 AS T1 WHERE NOT EXISTS(SELECT 1 FROM cte1 AS T2 WHERE T2.team_id = T1.team_id AND (T2.c1 > T1.c1 OR (T2.c1 = T1.c1 AND T2.user_id < T1.user_id))) ORDER BY T1.name NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-073",
+   "gold_sql": "WITH cte1 AS (SELECT LOWER(T1.channel) AS c1, T2.account_id AS c2, T2.name AS c3, COUNT(*) AS c4 FROM tickets AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND DATE(T1.opened_at) >= '2025-01-01' AND DATE(T1.opened_at) < '2026-01-01' GROUP BY LOWER(T1.channel), T2.account_id, T2.name) SELECT T1.c1, T1.c3, T1.c4 FROM cte1 AS T1 WHERE NOT EXISTS(SELECT 1 FROM cte1 AS T2 WHERE T2.c1 = T1.c1 AND (T2.c4 > T1.c4 OR (T2.c4 = T1.c4 AND T2.c2 < T1.c2))) ORDER BY T1.c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-074",
+   "gold_sql": "SELECT T2.region, COUNT(*) AS c1 FROM accounts AS T1 JOIN countries AS T2 ON T1.country_code = T2.country_code WHERE T1.tenant_id = :tenant_id GROUP BY T2.region LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-075",
+   "gold_sql": "SELECT T2.name, COUNT(*) AS c1 FROM accounts AS T1 JOIN industries AS T2 ON T1.industry_id = T2.industry_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) IN ('media', 'hospitality', 'legal services', 'software', 'biotechnology') GROUP BY T2.industry_id, T2.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-076",
+   "gold_sql": "SELECT LOWER(T2.tier) AS c1, COUNT(*) AS c2, SUM(T1.seats) AS c3 FROM subscriptions AS T1 JOIN plans AS T2 ON T1.plan_id = T2.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' GROUP BY LOWER(T2.tier) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-077",
+   "gold_sql": "SELECT T2.name, COUNT(T1.invoice_id) AS c1, ROUND(CAST(SUM(T1.total_amount) AS DECIMAL), 2) AS c2 FROM invoices AS T1 JOIN currencies AS T2 ON T1.currency_code = T2.currency_code WHERE T1.tenant_id = :tenant_id AND T1.currency_code = 'EUR' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND LOWER(T1.status) <> 'void' GROUP BY T2.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-078",
+   "gold_sql": "SELECT LOWER(T1.method), T3.name, ROUND(CAST(SUM(T1.amount / NULLIF(100.0, 0) * T2.usd_rate / NULLIF(T3.usd_rate, 0)) AS DECIMAL), 2) AS c1 FROM payments AS T1 JOIN currencies AS T2 ON T1.currency_code = T2.currency_code CROSS JOIN currencies AS T3 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND T1.paid_at >= '2026-04-01' AND T1.paid_at < '2026-07-01' AND T3.currency_code = 'EUR' GROUP BY LOWER(T1.method), T3.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-079",
+   "gold_sql": "SELECT T3.region, COUNT(*) AS c1 FROM deals AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN countries AS T3 ON T2.country_code = T3.country_code WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2025-01-01' AND T1.closed_at < '2026-01-01' AND NOT T2.country_code IS NULL GROUP BY T3.region LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-080",
+   "gold_sql": "SELECT T3.sector, COUNT(T1.contact_id) AS c1 FROM contacts AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN industries AS T3 ON T2.industry_id = T3.industry_id WHERE T1.tenant_id = :tenant_id GROUP BY T3.sector LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-081",
+   "gold_sql": "SELECT T3.region, COUNT(*) AS c1 FROM tickets AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN countries AS T3 ON T2.country_code = T3.country_code WHERE T1.tenant_id = :tenant_id AND LOWER(T1.priority) IN ('high', 'urgent') AND DATE(T1.opened_at) >= '2026-01-01' AND DATE(T1.opened_at) < '2027-01-01' GROUP BY T3.region LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-082",
+   "gold_sql": "SELECT T3.sector, COUNT(T1.activity_id) AS c1, SUM(T1.duration_minutes) AS c2 FROM activities AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN industries AS T3 ON T2.industry_id = T3.industry_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.activity_type) = 'meeting' AND T1.occurred_at >= '2025-01-01' AND T1.occurred_at < '2026-01-01' GROUP BY T3.sector LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-083",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(SUM(T2.amount * T3.usd_rate) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN deals AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN currencies AS T3 ON T3.currency_code = T2.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T2.stage) = 'closed_won' AND T2.closed_at >= '2025-01-01' AND T2.closed_at < '2026-01-01' GROUP BY T1.account_id, T1.name ORDER BY SUM(T2.amount * T3.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-084",
+   "gold_sql": "WITH cte1 AS (SELECT T1.user_id AS c1, T1.full_name AS c2, T3.deal_id AS c3, T3.name AS c4, T3.amount * T4.usd_rate AS c5 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T3.currency_code = T4.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales east' AND LOWER(T1.role) = 'sales_rep' AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01') SELECT T1.c2, T1.c4, ROUND(CAST(T1.c5 AS DECIMAL), 2) AS c1 FROM cte1 AS T1 WHERE NOT EXISTS(SELECT 1 FROM cte1 AS T2 WHERE T2.c1 = T1.c1 AND (T2.c5 > T1.c5 OR (T2.c5 = T1.c5 AND T2.c3 < T1.c3))) ORDER BY T1.c2 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-085",
+   "gold_sql": "SELECT T1.name, COUNT(T2.contact_id) AS c1 FROM accounts AS T1 JOIN contacts AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T2.email IS NULL GROUP BY T1.account_id, T1.name ORDER BY c1 DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-086",
+   "gold_sql": "SELECT T1.name, SUM(T2.seats) AS c1 FROM plans AS T1 JOIN subscriptions AS T2 ON T2.plan_id = T1.plan_id AND T2.tenant_id = :tenant_id WHERE LOWER(T2.status) = 'active' GROUP BY T1.plan_id, T1.name ORDER BY c1 DESC NULLS LAST, T1.plan_id ASC NULLS FIRST LIMIT 5 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-087",
+   "gold_sql": "WITH cte1 AS (SELECT T1.invoice_id, T1.invoice_number, T2.name, CASE WHEN POSITION('/' IN T1.due_date) > 0 THEN SUBSTRING(T1.due_date FROM 7 FOR 4) || '-' || SUBSTRING(T1.due_date FROM 1 FOR 2) || '-' || SUBSTRING(T1.due_date FROM 4 FOR 2) ELSE T1.due_date END AS c1 FROM invoices AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open') SELECT T1.invoice_number, T1.name, T1.c1, CAST((CAST(EXTRACT(EPOCH FROM CAST('2026-09-30' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.c1 AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AS INT) AS c2 FROM cte1 AS T1 WHERE T1.c1 < '2026-09-30' ORDER BY c2 DESC NULLS LAST, T1.invoice_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-088",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN payments AS T3 ON T3.invoice_id = T2.invoice_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T4.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T3.status) = 'succeeded' AND T3.paid_at >= '2026-04-01' AND T3.paid_at < '2026-07-01' GROUP BY T1.account_id, T1.name ORDER BY SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-089",
+   "gold_sql": "SELECT T1.full_name, T2.ticket_id, ROUND(CAST(((CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0 AS DECIMAL), 2) AS c1 FROM users AS T1 JOIN tickets AS T2 ON T2.owner_user_id = T1.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.role) = 'support_agent' AND T2.ticket_id = (SELECT T3.ticket_id FROM tickets AS T3 WHERE T3.tenant_id = :tenant_id AND T3.owner_user_id = T1.user_id AND NOT T3.resolved_at IS NULL AND DATE(T3.opened_at) >= '2025-01-01' AND DATE(T3.opened_at) < '2026-01-01' ORDER BY (CAST(EXTRACT(EPOCH FROM CAST(T3.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T3.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) DESC NULLS LAST, T3.ticket_id ASC NULLS FIRST LIMIT 1) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-090",
+   "gold_sql": "SELECT T1.full_name, COALESCE(SUM(T3.duration_minutes), 0) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id LEFT JOIN activities AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id AND LOWER(T3.activity_type) IN ('call', 'meeting', 'demo') AND T3.occurred_at >= '2026-07-01' AND T3.occurred_at < '2026-10-01' WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales east' GROUP BY T1.user_id, T1.full_name ORDER BY c1 DESC NULLS LAST, T1.user_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-091",
+   "gold_sql": "WITH cte1 AS (SELECT T1.team_id AS c1, T1.name AS c2, T2.user_id AS c3, T2.full_name AS c4, COUNT(T3.account_id) AS c5 FROM teams AS T1 JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id AND T2.is_active = 1 LEFT JOIN accounts AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id GROUP BY T1.team_id, T1.name, T2.user_id, T2.full_name) SELECT T1.c2, T1.c4, T1.c5 FROM cte1 AS T1 WHERE NOT EXISTS(SELECT 1 FROM cte1 AS T2 WHERE T2.c1 = T1.c1 AND (T2.c5 > T1.c5 OR (T2.c5 = T1.c5 AND T2.c3 < T1.c3))) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-092",
+   "gold_sql": "WITH cte1 AS (SELECT 'Q1 2026' AS c1, '2026-01-01' AS c2, '2026-04-01' AS c3 UNION ALL SELECT 'Q2 2026' AS c1, '2026-04-01' AS c2, '2026-07-01' AS c3 UNION ALL SELECT 'Q3 2026' AS c1, '2026-07-01' AS c2, '2026-10-01' AS c3) SELECT T1.c1, T2.full_name, ROUND(CAST(AVG(((CAST(EXTRACT(EPOCH FROM CAST(T3.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T3.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) AS DECIMAL), 2) AS c4 FROM cte1 AS T1 CROSS JOIN users AS T2 LEFT JOIN tickets AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id AND (CAST(EXTRACT(EPOCH FROM CAST(T3.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST(T1.c2 AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T3.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST(T1.c3 AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) WHERE T2.tenant_id = :tenant_id AND LOWER(T2.full_name) IN ('travis baird', 'brandon kirby') GROUP BY T1.c1, T2.user_id, T2.full_name ORDER BY T1.c1 NULLS FIRST, T2.full_name NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-093",
+   "gold_sql": "WITH cte1 AS (SELECT T1.invoice_id, T1.invoice_number, T2.name, CASE WHEN POSITION('/' IN T1.due_date) > 0 THEN SUBSTRING(T1.due_date FROM 7 FOR 4) || '-' || SUBSTRING(T1.due_date FROM 1 FOR 2) || '-' || SUBSTRING(T1.due_date FROM 4 FOR 2) ELSE T1.due_date END AS c1 FROM invoices AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open') SELECT T1.invoice_number, T1.name, T1.c1, CAST((CAST(EXTRACT(EPOCH FROM CAST('2026-09-30' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.c1 AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AS INT) AS c2 FROM cte1 AS T1 WHERE T1.c1 < '2026-09-30' ORDER BY c2 DESC NULLS LAST, T1.invoice_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-094",
+   "gold_sql": "WITH cte1 AS (SELECT (CAST(EXTRACT(EPOCH FROM CAST('2026-09-30' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(CASE WHEN POSITION('/' IN T1.due_date) > 0 THEN SUBSTRING(T1.due_date FROM 7 FOR 4) || '-' || SUBSTRING(T1.due_date FROM 1 FOR 2) || '-' || SUBSTRING(T1.due_date FROM 4 FOR 2) ELSE T1.due_date END AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AS c1, T1.total_amount AS c2 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open' AND LOWER(T1.currency_code) = 'aud'), cte2 AS (SELECT 1 AS c1, 30 AS c2, '1–30' AS c3 UNION ALL SELECT 31, 60, '31–60' UNION ALL SELECT 61, 90, '61–90' UNION ALL SELECT 91, NULL, 'more than 90') SELECT T2.c3, ROUND(CAST(COALESCE(SUM(T1.c2), 0) AS DECIMAL), 2) AS c1 FROM cte2 AS T2 LEFT JOIN cte1 AS T1 ON T1.c1 >= T2.c1 AND (T1.c1 <= T2.c2 OR T2.c2 IS NULL) GROUP BY T2.c1, T2.c3 ORDER BY T2.c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-095",
+   "gold_sql": "WITH cte1 AS (SELECT T1.invoice_id, MIN(DATE(T1.paid_at)) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' GROUP BY T1.invoice_id), cte2 AS (SELECT TO_CHAR(CAST(T1.c1 AS TIMESTAMP), 'YYYY-MM') AS c1, ROUND(CAST(AVG((CAST(EXTRACT(EPOCH FROM CAST(T1.c1 AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(DATE(T2.issued_at) AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) AS DECIMAL), 2) AS c2 FROM cte1 AS T1 JOIN invoices AS T2 ON T2.invoice_id = T1.invoice_id AND T2.tenant_id = :tenant_id WHERE T1.c1 >= '2026-01-01' AND T1.c1 < '2026-10-01' GROUP BY TO_CHAR(CAST(T1.c1 AS TIMESTAMP), 'YYYY-MM')), cte3 AS (SELECT '2026-01' AS c1 UNION ALL SELECT '2026-02' UNION ALL SELECT '2026-03' UNION ALL SELECT '2026-04' UNION ALL SELECT '2026-05' UNION ALL SELECT '2026-06' UNION ALL SELECT '2026-07' UNION ALL SELECT '2026-08' UNION ALL SELECT '2026-09') SELECT T1.c1, T2.c2 FROM cte3 AS T1 LEFT JOIN cte2 AS T2 ON T2.c1 = T1.c1 ORDER BY T1.c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-096",
+   "gold_sql": "SELECT T1.subscription_id, T2.name, T3.name, CAST((CAST(EXTRACT(EPOCH FROM CAST(T1.canceled_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.started_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AS INT) AS c1 FROM subscriptions AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN plans AS T3 ON T1.plan_id = T3.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'canceled' AND T1.canceled_at BETWEEN '2026-01-01' AND '2026-09-30' ORDER BY c1 DESC NULLS LAST, T1.subscription_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-097",
+   "gold_sql": "SELECT COALESCE(T3.name, 'Unknown') AS c1, ROUND(CAST(SUM(T1.total_amount * T4.usd_rate) AS DECIMAL), 2) AS c2, ROUND(CAST(SUM(T1.tax * T4.usd_rate) AS DECIMAL), 2) AS c3 FROM invoices AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id LEFT JOIN countries AS T3 ON T2.country_code = T3.country_code JOIN currencies AS T4 ON T1.currency_code = T4.currency_code WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2026-04-01' AND T1.issued_at < '2026-07-01' GROUP BY T3.country_code, T3.name ORDER BY SUM(T1.total_amount * T4.usd_rate) DESC NULLS LAST, T3.country_code ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-098",
+   "gold_sql": "WITH cte1 AS (SELECT T1.invoice_id, SUM(T1.amount) / NULLIF(100.0, 0) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND T1.paid_at < '2026-10-01' GROUP BY T1.invoice_id) SELECT T1.invoice_number, T2.name, ROUND(CAST((T1.total_amount - COALESCE(T4.c1, 0)) * T3.usd_rate AS DECIMAL), 2) AS c1 FROM invoices AS T1 JOIN accounts AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN currencies AS T3 ON T3.currency_code = T1.currency_code LEFT JOIN cte1 AS T4 ON T4.invoice_id = T1.invoice_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open' AND T1.issued_at <= '2026-09-30' AND T1.total_amount - COALESCE(T4.c1, 0) > 0 ORDER BY (T1.total_amount - COALESCE(T4.c1, 0)) * T3.usd_rate DESC NULLS LAST, T1.invoice_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-099",
+   "gold_sql": "SELECT T2.name, T3.name, T1.seats, ROUND(CAST(T1.seats * T3.price_per_seat * T1.discount_pct / 100.0 / NULLIF(CASE WHEN LOWER(T3.billing_period) = 'annual' THEN 12.0 ELSE 1.0 END, 0) AS DECIMAL), 2) AS c1 FROM subscriptions AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN plans AS T3 ON T1.plan_id = T3.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' ORDER BY T1.seats * T3.price_per_seat * T1.discount_pct / 100.0 / NULLIF(CASE WHEN LOWER(T3.billing_period) = 'annual' THEN 12.0 ELSE 1.0 END, 0) DESC NULLS LAST, T1.subscription_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-100",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(SUM(T2.tax * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN tenants AS T3 ON T3.country_code = T1.country_code AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T4.currency_code = T2.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T2.status) <> 'void' AND T2.issued_at >= '2025-01-01' AND T2.issued_at < '2026-01-01' GROUP BY T1.account_id, T1.name ORDER BY SUM(T2.tax * T4.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-101",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(SUM(-T3.line_total * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN invoice_line_items AS T3 ON T3.invoice_id = T2.invoice_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T4.currency_code = T2.currency_code WHERE T1.tenant_id = :tenant_id AND T2.issued_at >= '2025-01-01' AND T2.issued_at < '2026-01-01' AND LOWER(T2.status) <> 'void' AND T3.line_total < 0 GROUP BY T1.account_id, T1.name ORDER BY SUM(-T3.line_total * T4.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-102",
+   "gold_sql": "SELECT T1.name, T2.first_name || ' ' || T2.last_name AS c1, ROUND(CAST(SUM(T3.total_amount * T4.usd_rate) AS DECIMAL), 2) AS c2 FROM accounts AS T1 JOIN contacts AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN invoices AS T3 ON T3.account_id = T1.account_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T4.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND T2.is_primary = 1 AND T2.email IS NULL AND LOWER(T3.status) <> 'void' AND T3.issued_at >= '2026-01-01' AND T3.issued_at < '2026-10-01' GROUP BY T1.account_id, T1.name, T2.contact_id, T2.first_name, T2.last_name ORDER BY SUM(T3.total_amount * T4.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-103",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(COALESCE(SUM(T3.amount * T4.usd_rate), 0) AS DECIMAL), 2) AS c1 FROM teams AS T1 LEFT JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id LEFT JOIN deals AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2026-04-01' AND T3.closed_at < '2026-07-01' LEFT JOIN currencies AS T4 ON T4.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T1.name) IN ('sales east', 'sales west', 'enterprise sales') GROUP BY T1.team_id, T1.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-104",
+   "gold_sql": "SELECT T1.full_name, ROUND(CAST(AVG(((CAST(EXTRACT(EPOCH FROM CAST(T3.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T3.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) AS DECIMAL), 2) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id JOIN tickets AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.department) = 'support' AND LOWER(T1.role) = 'support_agent' AND NOT T3.resolved_at IS NULL AND (CAST(EXTRACT(EPOCH FROM CAST(T3.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2026-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T3.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-04-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) GROUP BY T1.user_id, T1.full_name HAVING COUNT(*) >= 5 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-105",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 JOIN tenants AS T2 ON T1.country_code = T2.country_code AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.lifecycle_stage) = 'customer' AND EXISTS(SELECT 1 FROM subscriptions AS T3 JOIN plans AS T4 ON T3.plan_id = T4.plan_id WHERE T3.tenant_id = :tenant_id AND T3.account_id = T1.account_id AND LOWER(T3.status) = 'active' AND LOWER(T4.tier) = 'enterprise') LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-106",
+   "gold_sql": "WITH cte1 AS (SELECT T1.invoice_id, SUM(T1.amount / NULLIF(100.0, 0)) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND T1.paid_at < '2026-10-01' GROUP BY T1.invoice_id), cte2 AS (SELECT T2.account_id, T2.total_amount - COALESCE(T3.c1, 0) AS c1 FROM invoices AS T2 LEFT JOIN cte1 AS T3 ON T2.invoice_id = T3.invoice_id WHERE T2.tenant_id = :tenant_id AND LOWER(T2.currency_code) = 'usd' AND LOWER(T2.status) = 'open' AND CASE WHEN POSITION('/' IN T2.due_date) > 0 THEN SUBSTRING(T2.due_date FROM 7 FOR 4) || '-' || SUBSTRING(T2.due_date FROM 1 FOR 2) || '-' || SUBSTRING(T2.due_date FROM 4 FOR 2) ELSE T2.due_date END < '2026-09-30') SELECT T4.name, T5.name, ROUND(CAST(SUM(T6.c1) AS DECIMAL), 2) AS c1 FROM accounts AS T4 LEFT JOIN industries AS T5 ON T4.industry_id = T5.industry_id JOIN cte2 AS T6 ON T4.account_id = T6.account_id WHERE T4.tenant_id = :tenant_id AND T6.c1 > 0 GROUP BY T4.account_id, T4.name, T5.name ORDER BY SUM(T6.c1) DESC NULLS LAST, T4.account_id ASC NULLS FIRST LIMIT 10 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-107",
+   "gold_sql": "WITH cte1 AS (SELECT T1.deal_id, T1.owner_user_id, COUNT(T2.activity_id) AS c1 FROM deals AS T1 LEFT JOIN activities AS T2 ON T2.deal_id = T1.deal_id AND T2.tenant_id = :tenant_id AND LOWER(T2.activity_type) = 'call' AND T2.occurred_at >= T1.created_at AND T2.occurred_at <= T1.closed_at WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2025-01-01' AND T1.closed_at < '2026-01-01' GROUP BY T1.deal_id, T1.owner_user_id) SELECT T1.full_name, T3.name, COUNT(*) AS c1, ROUND(CAST(AVG(T2.c1) AS DECIMAL), 2) AS c2 FROM users AS T1 JOIN cte1 AS T2 ON T2.owner_user_id = T1.user_id LEFT JOIN teams AS T3 ON T3.team_id = T1.team_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.role) = 'sales_rep' GROUP BY T1.user_id, T1.full_name, T3.name ORDER BY AVG(T2.c1) DESC NULLS LAST, T1.user_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-108",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM subscriptions AS T1 JOIN deals AS T2 ON T2.deal_id = T1.deal_id AND T2.tenant_id = :tenant_id JOIN users AS T3 ON T3.user_id = T2.owner_user_id AND T3.tenant_id = :tenant_id JOIN teams AS T4 ON T4.team_id = T3.team_id AND T4.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T1.started_at >= '2025-01-01' AND T1.started_at < '2026-01-01' AND LOWER(T3.role) = 'sales_rep' AND LOWER(T4.name) = 'sales east' AND EXISTS(SELECT T5.invoice_id FROM invoices AS T5 WHERE T5.tenant_id = :tenant_id AND T5.subscription_id = T1.subscription_id AND LOWER(T5.status) <> 'void' AND NOT EXISTS(SELECT T6.invoice_id FROM invoices AS T6 WHERE T6.tenant_id = :tenant_id AND T6.subscription_id = T1.subscription_id AND LOWER(T6.status) <> 'void' AND (T6.issued_at < T5.issued_at OR (T6.issued_at = T5.issued_at AND T6.invoice_id < T5.invoice_id))) AND COALESCE((SELECT SUM(T7.amount) / NULLIF(100.0, 0) FROM payments AS T7 WHERE T7.tenant_id = :tenant_id AND T7.invoice_id = T5.invoice_id AND LOWER(T7.status) = 'succeeded' AND CAST(T7.paid_at AS DATE) >= CAST(T5.issued_at AS DATE) AND CAST(T7.paid_at AS DATE) <= CAST(T5.issued_at AS DATE) + 30), 0) >= T5.total_amount) LIMIT 100",
+   "method": "hand",
+   "reason": "sqlglot's output with one condition rewritten. SQLite compares DATE(x) text with issued_at text and spells 30 days later as DATE(issued_at, '+30 days'); sqlglot keeps DATE(x), a date in PostgreSQL (date >= text fails), and has no spelling for the modifier. Ported as date arithmetic: CAST(paid_at AS DATE) between CAST(issued_at AS DATE) and that date + 30."
+  },
+  {
+   "id": "saas-answerable-109",
+   "gold_sql": "SELECT T1.name, T2.name, ROUND(CAST(T1.amount * T3.usd_rate AS DECIMAL), 2) AS c1 FROM deals AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN currencies AS T3 ON T1.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND T1.created_at >= '2026-01-01' AND T1.created_at < '2027-01-01' AND T1.amount * T3.usd_rate > (SELECT AVG(T4.amount * T5.usd_rate) FROM deals AS T4 JOIN currencies AS T5 ON T4.currency_code = T5.currency_code WHERE T4.tenant_id = :tenant_id AND T4.account_id = T1.account_id AND T4.deal_id <> T1.deal_id) ORDER BY T1.amount * T3.usd_rate DESC NULLS LAST, T1.deal_id NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-110",
+   "gold_sql": "SELECT COUNT(*) FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.lifecycle_stage) = 'customer' AND EXISTS(SELECT 1 FROM invoices AS T2 WHERE T2.tenant_id = :tenant_id AND T2.account_id = T1.account_id AND T2.issued_at >= '2025-01-01' AND T2.issued_at < '2026-01-01') AND NOT EXISTS(SELECT 1 FROM invoices AS T3 WHERE T3.tenant_id = :tenant_id AND T3.account_id = T1.account_id AND T3.issued_at >= '2025-01-01' AND T3.issued_at < '2026-01-01' AND (LOWER(T3.status) <> 'paid' OR T3.status IS NULL)) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-111",
+   "gold_sql": "WITH cte1 AS (SELECT T1.account_id, T1.name, COUNT(T2.contact_id) AS c1 FROM accounts AS T1 LEFT JOIN contacts AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id AND T2.email IS NULL WHERE T1.tenant_id = :tenant_id GROUP BY T1.account_id, T1.name) SELECT T1.name, T1.c1 FROM cte1 AS T1 WHERE T1.c1 > (SELECT AVG(T2.c1) FROM cte1 AS T2) ORDER BY T1.c1 DESC NULLS LAST, T1.account_id NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-112",
+   "gold_sql": "SELECT T1.subscription_id, T2.name AS c1, T3.name AS c2, T1.seats FROM subscriptions AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN plans AS T3 ON T1.plan_id = T3.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' AND T1.seats > (SELECT AVG(T4.seats) FROM subscriptions AS T4 WHERE T4.tenant_id = :tenant_id AND LOWER(T4.status) = 'active' AND T4.plan_id = T1.plan_id) ORDER BY T1.seats DESC NULLS LAST, T1.subscription_id NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-113",
+   "gold_sql": "WITH cte1 AS (SELECT T1.invoice_id, T1.invoice_number, ABS(SUM(T2.line_total)) AS c1 FROM invoices AS T1 JOIN invoice_line_items AS T2 ON T2.invoice_id = T1.invoice_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.currency_code) = 'gbp' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND T2.line_total < 0 GROUP BY T1.invoice_id, T1.invoice_number) SELECT T3.invoice_number, ROUND(CAST(T3.c1 AS DECIMAL), 2) AS c2 FROM cte1 AS T3 WHERE T3.c1 > (SELECT AVG(T4.c1) FROM cte1 AS T4) ORDER BY T3.c1 DESC NULLS LAST, T3.invoice_id NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-114",
+   "gold_sql": "WITH cte1 AS (SELECT T1.account_id, T1.name, SUM(T3.amount / NULLIF(100.0, 0)) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN payments AS T3 ON T3.invoice_id = T2.invoice_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T3.status) = 'succeeded' AND LOWER(T3.currency_code) = 'gbp' AND T3.paid_at >= '2025-01-01' AND T3.paid_at < '2026-01-01' GROUP BY T1.account_id, T1.name) SELECT T1.name, ROUND(CAST(T1.c1 AS DECIMAL), 2) AS c1 FROM cte1 AS T1 WHERE T1.c1 > (SELECT AVG(T2.c1) FROM cte1 AS T2) ORDER BY T1.c1 DESC NULLS LAST, T1.account_id NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-115",
+   "gold_sql": "WITH cte1 AS (SELECT T1.owner_user_id AS c1, ((CAST(EXTRACT(EPOCH FROM CAST(T1.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0 AS c2 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND DATE(T1.opened_at) >= '2025-01-01' AND DATE(T1.opened_at) < '2026-01-01' AND NOT T1.resolved_at IS NULL) SELECT T1.full_name, COUNT(*) AS c1, ROUND(CAST(AVG(T2.c2) AS DECIMAL), 2) AS c2 FROM users AS T1 JOIN cte1 AS T2 ON T2.c1 = T1.user_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.role) = 'support_agent' GROUP BY T1.user_id, T1.full_name HAVING COUNT(*) >= 5 AND AVG(T2.c2) > (SELECT AVG(T3.c2) FROM cte1 AS T3) ORDER BY AVG(T2.c2) DESC NULLS LAST, T1.user_id NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-116",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN payments AS T3 ON T3.invoice_id = T2.invoice_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T4.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T3.status) = 'succeeded' AND T3.paid_at >= '2025-01-01' AND T3.paid_at < '2026-01-01' GROUP BY T1.account_id, T1.name ORDER BY SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-117",
+   "gold_sql": "WITH cte1 AS (SELECT T1.account_id, T1.name, COUNT(T2.contact_id) AS c1 FROM accounts AS T1 LEFT JOIN contacts AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id GROUP BY T1.account_id, T1.name) SELECT T1.name, T1.c1 FROM cte1 AS T1 WHERE T1.c1 > (SELECT AVG(T2.c1) FROM cte1 AS T2) ORDER BY T1.c1 DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-118",
+   "gold_sql": "SELECT T1.full_name, ROUND(CAST(100.0 * SUM(CASE WHEN LOWER(T3.stage) = 'closed_won' THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS DECIMAL), 2) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales east' AND LOWER(T1.role) = 'sales_rep' AND LOWER(T3.stage) IN ('closed_won', 'closed_lost') AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' GROUP BY T1.user_id, T1.full_name ORDER BY c1 DESC NULLS LAST, T1.user_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-119",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(AVG(((CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN tickets AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2025-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-10-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) GROUP BY T1.account_id, T1.name ORDER BY AVG(((CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-120",
+   "gold_sql": "SELECT T1.name, COUNT(*) AS c1 FROM accounts AS T1 JOIN activities AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.activity_type) = 'call' AND T2.occurred_at >= '2025-01-01' AND T2.occurred_at < '2026-01-01' AND NOT EXISTS(SELECT 1 FROM activities AS T3 WHERE T3.tenant_id = :tenant_id AND T3.account_id = T1.account_id AND LOWER(T3.activity_type) = 'meeting' AND T3.occurred_at >= '2025-01-01' AND T3.occurred_at < '2026-01-01') GROUP BY T1.account_id, T1.name ORDER BY c1 DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-121",
+   "gold_sql": "WITH cte1 AS (SELECT T1.account_id, T1.name, SUM(T2.amount * T3.usd_rate) AS c1 FROM accounts AS T1 JOIN deals AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN currencies AS T3 ON T3.currency_code = T2.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T2.stage) = 'closed_won' AND T2.closed_at >= '2025-01-01' AND T2.closed_at < '2026-01-01' GROUP BY T1.account_id, T1.name) SELECT T1.name, ROUND(CAST(T1.c1 AS DECIMAL), 2) AS c1 FROM cte1 AS T1 WHERE T1.c1 > (SELECT AVG(T2.c1) AS c1 FROM cte1 AS T2) ORDER BY T1.c1 DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-122",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id AND LOWER(T1.stage) = 'negotiation'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-123",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM activities AS T1 WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id AND LOWER(T1.activity_type) = 'call' AND T1.occurred_at >= '2026-01-01' AND T1.occurred_at < '2027-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-124",
+   "gold_sql": "SELECT COUNT(*) FROM contacts AS T1 WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id AND T1.is_primary = 1 LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-125",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id AND LOWER(T1.lifecycle_stage) = 'customer'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-126",
+   "gold_sql": "SELECT T2.name, COUNT(*) AS c1 FROM accounts AS T1 JOIN industries AS T2 ON T1.industry_id = T2.industry_id WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id GROUP BY T2.industry_id, T2.name ORDER BY c1 DESC NULLS LAST, T2.name ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-127",
+   "gold_sql": "SELECT T1.name AS c1, T2.name AS c2, ROUND(CAST(T1.amount * T3.usd_rate AS DECIMAL), 2) AS c3 FROM deals AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id AND T2.owner_user_id = :user_id JOIN currencies AS T3 ON T1.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id AND LOWER(T1.stage) IN ('prospecting', 'qualification', 'proposal', 'negotiation') ORDER BY T1.amount * T3.usd_rate DESC NULLS LAST, T1.deal_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-128",
+   "gold_sql": "WITH cte1 AS (SELECT COUNT(T2.activity_id) AS c1 FROM accounts AS T1 LEFT JOIN activities AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id AND T2.owner_user_id = :user_id AND T2.occurred_at >= '2026-01-01' AND T2.occurred_at < '2027-01-01' WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id GROUP BY T1.account_id) SELECT COUNT(*) FROM cte1 AS T1 WHERE T1.c1 > (SELECT AVG(T2.c1) FROM cte1 AS T2) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-129",
+   "gold_sql": "SELECT COUNT(*) FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-130",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id AND LOWER(T1.status) IN ('open', 'pending')",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-131",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id AND NOT T1.satisfaction_score IS NULL",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-132",
+   "gold_sql": "SELECT LOWER(T1.priority) AS c1, COUNT(*) AS c2 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND T1.owner_user_id = :user_id GROUP BY LOWER(T1.priority) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-133",
+   "gold_sql": "WITH cte1 AS (SELECT '2023' AS c1 UNION ALL SELECT '2024' AS c1 UNION ALL SELECT '2025' AS c1 UNION ALL SELECT '2026' AS c1) SELECT T1.c1, COUNT(T2.ticket_id) AS c2 FROM cte1 AS T1 LEFT JOIN tickets AS T2 ON TO_CHAR(CAST(T2.opened_at AS TIMESTAMP), 'YYYY') = T1.c1 AND T2.tenant_id = :tenant_id AND T2.owner_user_id = :user_id GROUP BY T1.c1 ORDER BY T1.c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-134",
+   "gold_sql": "SELECT LOWER(T1.stage) AS c1, COUNT(*) AS c2, ROUND(CAST(SUM(T1.amount) AS DECIMAL), 2) AS c3 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND T1.created_at >= '2025-01-01' AND T1.created_at < '2026-01-01' AND LOWER(T1.currency_code) = 'usd' GROUP BY LOWER(T1.stage) HAVING COUNT(*) >= 5 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-135",
+   "gold_sql": "SELECT T3.name, LOWER(T1.activity_type) AS c1, COUNT(*) AS c2, SUM(T1.duration_minutes) AS c3 FROM activities AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id JOIN teams AS T3 ON T2.team_id = T3.team_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T3.name) IN ('sales east', 'sales west') AND LOWER(T1.activity_type) IN ('call', 'meeting', 'demo') AND T1.occurred_at >= '2026-04-01' AND T1.occurred_at < '2026-07-01' GROUP BY T3.name, LOWER(T1.activity_type) ORDER BY T3.name NULLS FIRST, LOWER(T1.activity_type) NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-136",
+   "gold_sql": "SELECT T2.name, COUNT(*) AS c1 FROM accounts AS T1 JOIN industries AS T2 ON T1.industry_id = T2.industry_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.lifecycle_stage) = 'customer' AND LOWER(T2.name) IN ('retail', 'education', 'energy', 'government', 'hospitality') GROUP BY T2.industry_id, T2.name HAVING COUNT(*) >= 3 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-137",
+   "gold_sql": "SELECT T1.name, COUNT(T2.contact_id) AS c1, COUNT(CASE WHEN T2.email IS NULL THEN T2.contact_id END) AS c2 FROM accounts AS T1 LEFT JOIN contacts AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.name) IN ('logan software', 'rodriguez-smith', 'martin software', 'oakmont realty', 'taylor health') GROUP BY T1.account_id, T1.name LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-138",
+   "gold_sql": "SELECT T2.tier, COUNT(*) AS c1, SUM(T1.seats) AS c2, ROUND(CAST(AVG(T1.discount_pct) AS DECIMAL), 2) AS c3 FROM subscriptions AS T1 JOIN plans AS T2 ON T1.plan_id = T2.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' GROUP BY T2.tier LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-139",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2, ROUND(CAST(SUM(T1.total_amount) AS DECIMAL), 2) AS c3 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND T1.currency_code = 'USD' AND LOWER(T1.status) = 'paid' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' GROUP BY TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') HAVING COUNT(*) >= 5 ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-140",
+   "gold_sql": "SELECT SUBSTRING(T1.issued_at FROM 1 FOR 7) AS c1, ROUND(CAST(SUM(T2.line_total) AS DECIMAL), 2) AS c2 FROM invoices AS T1 JOIN invoice_line_items AS T2 ON T2.invoice_id = T1.invoice_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) <> 'void' AND T1.currency_code = 'USD' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND T2.line_total < 0 GROUP BY SUBSTRING(T1.issued_at FROM 1 FOR 7) ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-141",
+   "gold_sql": "SELECT LOWER(T1.method), COUNT(*), ROUND(CAST(SUM(T1.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND LOWER(T1.currency_code) = 'usd' AND T1.paid_at >= '2026-07-01' AND T1.paid_at < '2026-10-01' GROUP BY LOWER(T1.method) HAVING COUNT(*) >= 3 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-142",
+   "gold_sql": "SELECT LOWER(T1.channel) AS c1, COUNT(*) AS c2, ROUND(CAST(AVG(T1.satisfaction_score) AS DECIMAL), 2) AS c3 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.priority) IN ('high', 'urgent') AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2025-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) GROUP BY LOWER(T1.channel) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-143",
+   "gold_sql": "SELECT T1.name, LOWER(T2.role) AS c1, COUNT(*) AS c2 FROM teams AS T1 JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T2.is_active = 1 AND LOWER(T2.role) IN ('sales_rep', 'support_agent', 'csm') GROUP BY T1.team_id, T1.name, LOWER(T2.role) HAVING COUNT(*) >= 2 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-144",
+   "gold_sql": "SELECT T1.currency_code, ROUND(CAST(SUM(T1.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND T1.paid_at >= '2026-07-01' AND T1.paid_at < '2026-10-01' GROUP BY T1.currency_code LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-145",
+   "gold_sql": "SELECT T1.currency_code, ROUND(CAST(SUM(T1.subtotal) AS DECIMAL), 2) AS c1, ROUND(CAST(SUM(T1.tax) AS DECIMAL), 2) AS c2, ROUND(CAST(SUM(T1.total_amount) AS DECIMAL), 2) AS c3 FROM invoices AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND LOWER(T2.country_code) = 'au' AND LOWER(T1.status) <> 'void' GROUP BY T1.currency_code LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-146",
+   "gold_sql": "SELECT T1.full_name, T3.currency_code, ROUND(CAST(SUM(T3.amount) AS DECIMAL), 2) AS c1 FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T3.owner_user_id = T1.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.name) = 'sales east' AND LOWER(T1.role) = 'sales_rep' AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' GROUP BY T1.user_id, T1.full_name, T3.currency_code LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-147",
+   "gold_sql": "SELECT T1.currency_code, ROUND(CAST(SUM(T1.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c1 FROM payments AS T1 JOIN invoices AS T2 ON T1.invoice_id = T2.invoice_id AND T2.tenant_id = :tenant_id JOIN accounts AS T3 ON T2.account_id = T3.account_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T3.name) = 'silverline media' AND LOWER(T1.status) = 'succeeded' AND T1.paid_at >= '2025-01-01' AND T1.paid_at < '2026-01-01' GROUP BY T1.currency_code LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-148",
+   "gold_sql": "SELECT T1.currency_code, ROUND(CAST(-SUM(T2.line_total) AS DECIMAL), 2) AS c1 FROM invoices AS T1 JOIN invoice_line_items AS T2 ON T2.invoice_id = T1.invoice_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) <> 'void' AND T1.issued_at >= '2026-04-01' AND T1.issued_at < '2026-07-01' AND T2.line_total < 0 GROUP BY T1.currency_code LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-149",
+   "gold_sql": "SELECT T1.currency_code, ROUND(CAST(SUM(T1.amount) AS DECIMAL), 2) AS c1, ROUND(CAST(SUM(T1.amount * T1.probability / NULLIF(100.0, 0)) AS DECIMAL), 2) AS c2 FROM deals AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.full_name) = 'donald benitez' AND LOWER(T1.stage) IN ('prospecting', 'qualification', 'proposal', 'negotiation') AND NOT T1.probability IS NULL GROUP BY T1.currency_code LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-answerable-150",
+   "gold_sql": "SELECT T1.name, T1.billing_period, ROUND(CAST(SUM(T1.price_per_seat * T2.seats) AS DECIMAL), 2) AS c1, ROUND(CAST(SUM(T1.price_per_seat * T2.seats * COALESCE(T2.discount_pct, 0) / NULLIF(100.0, 0)) AS DECIMAL), 2) AS c2 FROM plans AS T1 JOIN subscriptions AS T2 ON T2.plan_id = T1.plan_id AND T2.tenant_id = :tenant_id WHERE LOWER(T2.status) = 'active' GROUP BY T1.plan_id, T1.name, T1.billing_period LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-001",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM users AS T1 WHERE T1.tenant_id = :tenant_id AND T1.is_active = 1 AND T1.last_login_at IS NULL LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-002",
+   "gold_sql": "SELECT COUNT(*) FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2026-04-01' AND T1.closed_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-003",
+   "gold_sql": "SELECT ROUND(CAST(COALESCE(SUM(T1.amount), 0) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c1 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND LOWER(T1.currency_code) = 'usd' AND T1.paid_at >= '2025-01-01' AND T1.paid_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-004",
+   "gold_sql": "SELECT LOWER(T1.channel) AS c1, COUNT(*) AS c2 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND DATE(T1.opened_at) >= '2026-07-01' AND DATE(T1.opened_at) < '2026-10-01' GROUP BY LOWER(T1.channel) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-005",
+   "gold_sql": "SELECT ROUND(CAST(AVG(((CAST(EXTRACT(EPOCH FROM CAST(T1.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) AS DECIMAL), 2) AS c1 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2025-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND NOT T1.resolved_at IS NULL LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-006",
+   "gold_sql": "SELECT ROUND(CAST(SUM(T1.amount * T2.usd_rate) AS DECIMAL), 2) AS c1 FROM deals AS T1 JOIN currencies AS T2 ON T1.currency_code = T2.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2025-01-01' AND T1.closed_at < '2026-01-01' LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-007",
+   "gold_sql": "SELECT LOWER(T1.stage), COUNT(*) AS c1 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id GROUP BY LOWER(T1.stage) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-008",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' GROUP BY TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-009",
+   "gold_sql": "SELECT T1.name, COUNT(T2.user_id) AS c1 FROM teams AS T1 LEFT JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id AND T2.is_active = 1 WHERE T1.tenant_id = :tenant_id GROUP BY T1.team_id, T1.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-010",
+   "gold_sql": "SELECT LOWER(T1.status) AS c1, COUNT(*) AS c2 FROM subscriptions AS T1 WHERE T1.tenant_id = :tenant_id GROUP BY LOWER(T1.status) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-011",
+   "gold_sql": "SELECT T1.name, COUNT(*) AS c1 FROM industries AS T1 JOIN accounts AS T2 ON T2.industry_id = T1.industry_id AND T2.tenant_id = :tenant_id GROUP BY T1.industry_id, T1.name HAVING COUNT(*) >= 5 ORDER BY c1 DESC NULLS LAST, T1.name ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-012",
+   "gold_sql": "SELECT T1.name, COUNT(T3.deal_id) AS c1 FROM teams AS T1 JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.department) = 'sales' AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' GROUP BY T1.team_id, T1.name HAVING COUNT(T3.deal_id) >= 3 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-013",
+   "gold_sql": "SELECT T1.full_name, COUNT(T2.satisfaction_score) AS c1, ROUND(CAST(AVG(T2.satisfaction_score) AS DECIMAL), 2) AS c2 FROM users AS T1 JOIN tickets AS T2 ON T2.owner_user_id = T1.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.role) = 'support_agent' AND DATE(T2.resolved_at) >= '2025-01-01' AND DATE(T2.resolved_at) < '2026-01-01' GROUP BY T1.user_id, T1.full_name HAVING COUNT(T2.satisfaction_score) >= 5 LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-014",
+   "gold_sql": "SELECT T3.name, ROUND(CAST(SUM(T1.amount * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM deals AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN industries AS T3 ON T2.industry_id = T3.industry_id JOIN currencies AS T4 ON T1.currency_code = T4.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2025-01-01' AND T1.closed_at < '2026-01-01' GROUP BY T3.industry_id, T3.name ORDER BY SUM(T1.amount * T4.usd_rate) DESC NULLS LAST, T3.name ASC NULLS FIRST LIMIT 10 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-015",
+   "gold_sql": "WITH cte1 AS (SELECT T1.name, COUNT(T3.deal_id) AS c1 FROM teams AS T1 LEFT JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id LEFT JOIN deals AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' WHERE T1.tenant_id = :tenant_id AND LOWER(T1.department) = 'sales' GROUP BY T1.team_id, T1.name) SELECT T1.name, T1.c1 FROM cte1 AS T1 WHERE T1.c1 > (SELECT AVG(T2.c1) FROM cte1 AS T2) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-016",
+   "gold_sql": "SELECT T1.name, COUNT(T2.ticket_id) AS c1, ROUND(CAST(AVG(((CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) AS DECIMAL), 2) AS c2 FROM accounts AS T1 JOIN tickets AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2025-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-10-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) GROUP BY T1.account_id, T1.name HAVING COUNT(T2.ticket_id) >= 5 ORDER BY AVG(((CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-017",
+   "gold_sql": "SELECT ROUND(CAST(SUM(T1.amount) AS DECIMAL), 2) AS c1 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND UPPER(T1.currency_code) = 'EUR' AND T1.closed_at >= '2026-04-01' AND T1.closed_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-018",
+   "gold_sql": "SELECT COALESCE(SUM(T1.seats), 0) AS c1 FROM subscriptions AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-019",
+   "gold_sql": "SELECT ROUND(CAST(AVG(T1.discount_pct) AS DECIMAL), 2) AS c1 FROM subscriptions AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-020",
+   "gold_sql": "SELECT LOWER(T1.method) AS c1, ROUND(CAST(SUM(T1.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c2 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND LOWER(T1.currency_code) = 'eur' AND T1.paid_at >= '2025-01-01' AND T1.paid_at < '2026-01-01' GROUP BY LOWER(T1.method) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-021",
+   "gold_sql": "SELECT LOWER(T2.tier) AS c1, SUM(T1.seats) AS c2, ROUND(CAST(AVG(T1.discount_pct) AS DECIMAL), 2) AS c3 FROM subscriptions AS T1 JOIN plans AS T2 ON T1.plan_id = T2.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' GROUP BY LOWER(T2.tier) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-022",
+   "gold_sql": "SELECT T1.account_id, T1.name, ROUND(CAST(SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN payments AS T3 ON T3.invoice_id = T2.invoice_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T4.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T3.status) = 'succeeded' AND T3.paid_at >= '2025-01-01' AND T3.paid_at < '2026-01-01' GROUP BY T1.account_id, T1.name ORDER BY SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-023",
+   "gold_sql": "SELECT T1.invoice_number, ROUND(CAST(T1.total_amount AS DECIMAL), 2) AS c1 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) <> 'void' AND LOWER(T1.currency_code) = 'eur' AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' AND T1.total_amount > (SELECT AVG(T2.total_amount) FROM invoices AS T2 WHERE T2.tenant_id = :tenant_id AND LOWER(T2.status) <> 'void' AND LOWER(T2.currency_code) = 'eur' AND T2.issued_at >= '2025-01-01' AND T2.issued_at < '2026-01-01') ORDER BY T1.total_amount DESC NULLS LAST, T1.invoice_number ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-024",
+   "gold_sql": "SELECT T3.name, ROUND(CAST(SUM(T1.amount * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM deals AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id JOIN teams AS T3 ON T2.team_id = T3.team_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T1.currency_code = T4.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2025-01-01' AND T1.closed_at < '2026-01-01' AND LOWER(T3.department) = 'sales' GROUP BY T3.team_id, T3.name ORDER BY SUM(T1.amount * T4.usd_rate) DESC NULLS LAST, T3.team_id ASC NULLS FIRST LIMIT 5",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-025",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2025-01-01' AND T1.closed_at < '2026-01-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-026",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM contacts AS T1 WHERE T1.tenant_id = :tenant_id AND T1.created_at >= '2026-01-01' AND T1.created_at < '2026-04-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-027",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM subscriptions AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-028",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM activities AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.activity_type) = 'call' AND T1.occurred_at >= '2026-04-01' AND T1.occurred_at < '2026-07-01' LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-029",
+   "gold_sql": "SELECT T1.name, COUNT(T3.deal_id) AS c1 FROM teams AS T1 LEFT JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id LEFT JOIN deals AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' WHERE T1.tenant_id = :tenant_id AND LOWER(T1.department) = 'sales' GROUP BY T1.team_id, T1.name LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-030",
+   "gold_sql": "SELECT LOWER(T1.priority) AS c1, COUNT(*) AS c2 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2026-04-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-07-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) GROUP BY LOWER(T1.priority) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-031",
+   "gold_sql": "SELECT LOWER(T1.method) AS c1, T1.currency_code, ROUND(CAST(SUM(T1.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c2 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND T1.paid_at >= '2025-01-01' AND T1.paid_at < '2026-01-01' GROUP BY LOWER(T1.method), T1.currency_code LIMIT 100 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-032",
+   "gold_sql": "SELECT LOWER(T2.tier) AS c1, COUNT(*) AS c2 FROM subscriptions AS T1 JOIN plans AS T2 ON T1.plan_id = T2.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' GROUP BY LOWER(T2.tier) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-033",
+   "gold_sql": "SELECT T1.name, COUNT(T2.ticket_id) AS c1 FROM accounts AS T1 JOIN tickets AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2025-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) GROUP BY T1.account_id, T1.name ORDER BY c1 DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-034",
+   "gold_sql": "WITH cte1 AS (SELECT T1.team_id AS c1, T1.name AS c2, T2.user_id AS c3, T2.full_name AS c4, COUNT(*) AS c5 FROM teams AS T1 JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.department) = 'sales' AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2025-01-01' AND T3.closed_at < '2026-01-01' GROUP BY T1.team_id, T1.name, T2.user_id, T2.full_name) SELECT T1.c2, T1.c4, T1.c5 FROM cte1 AS T1 WHERE T1.c5 = (SELECT MAX(T2.c5) FROM cte1 AS T2 WHERE T2.c1 = T1.c1) ORDER BY T1.c2 NULLS FIRST, T1.c3 NULLS FIRST LIMIT 20",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-035",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN payments AS T3 ON T3.invoice_id = T2.invoice_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T4.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T3.status) = 'succeeded' AND T3.paid_at >= '2026-01-01' AND T3.paid_at < '2026-04-01' GROUP BY T1.account_id, T1.name ORDER BY SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 5 OFFSET 0",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-036",
+   "gold_sql": "SELECT COUNT(*) FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2026-01-01' AND T1.closed_at < '2026-04-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-037",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2 FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2025-01-01' AND T1.issued_at < '2026-01-01' GROUP BY TO_CHAR(CAST(T1.issued_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-038",
+   "gold_sql": "SELECT (CAST(TO_CHAR(CAST(T1.started_at AS TIMESTAMP), 'MM') AS INT) + 2) / NULLIF(3, 0) AS c1, COUNT(*) AS c2 FROM subscriptions AS T1 WHERE T1.tenant_id = :tenant_id AND T1.started_at >= '2025-01-01' AND T1.started_at < '2026-01-01' GROUP BY (CAST(TO_CHAR(CAST(T1.started_at AS TIMESTAMP), 'MM') AS INT) + 2) / NULLIF(3, 0) ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-039",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM activities AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.activity_type) = 'call' AND T1.occurred_at >= '2026-07-01' AND T1.occurred_at < '2026-10-01' LIMIT 1000",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-040",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.opened_at AS TIMESTAMP), 'YYYY-MM') AS c1, COUNT(*) AS c2 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2025-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND LOWER(T1.status) IN ('open', 'pending') GROUP BY TO_CHAR(CAST(T1.opened_at AS TIMESTAMP), 'YYYY-MM') ORDER BY c1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-041",
+   "gold_sql": "SELECT COUNT(*) FROM invoices AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'open' AND CASE WHEN POSITION('/' IN T1.due_date) > 0 THEN SUBSTRING(T1.due_date FROM 7 FOR 4) || '-' || SUBSTRING(T1.due_date FROM 1 FOR 2) || '-' || SUBSTRING(T1.due_date FROM 4 FOR 2) ELSE T1.due_date END < '2026-09-30'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-042",
+   "gold_sql": "SELECT TO_CHAR(CAST(T1.paid_at AS TIMESTAMP), 'YYYY-MM') AS c1, T1.currency_code, ROUND(CAST(SUM(T1.amount) / NULLIF(100.0, 0) AS DECIMAL), 2) AS c2 FROM payments AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'succeeded' AND T1.paid_at >= '2026-01-01' AND T1.paid_at < '2026-10-01' GROUP BY TO_CHAR(CAST(T1.paid_at AS TIMESTAMP), 'YYYY-MM'), T1.currency_code ORDER BY SUM(T1.amount) DESC NULLS LAST, c1 ASC NULLS FIRST, T1.currency_code ASC NULLS FIRST LIMIT 20",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-043",
+   "gold_sql": "SELECT T1.name, COUNT(T2.ticket_id) AS c1 FROM accounts AS T1 JOIN tickets AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND DATE(T2.opened_at) >= '2026-01-01' AND DATE(T2.opened_at) <= '2026-09-30' GROUP BY T1.account_id, T1.name ORDER BY c1 DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-044",
+   "gold_sql": "SELECT '2025-Q' || CAST((CAST(TO_CHAR(CAST(T1.closed_at AS TIMESTAMP), 'MM') AS INT) + 2) / NULLIF(3, 0) AS INT) AS c1, ROUND(CAST(AVG((CAST(EXTRACT(EPOCH FROM CAST(T1.closed_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.created_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) AS DECIMAL), 2) AS c2 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2025-01-01' AND T1.closed_at < '2026-01-01' GROUP BY 1 ORDER BY 1 NULLS FIRST LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-045",
+   "gold_sql": "SELECT T2.full_name, ROUND(CAST(AVG(((CAST(EXTRACT(EPOCH FROM CAST(T1.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) AS DECIMAL), 2) AS c1 FROM tickets AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T2.role) = 'support_agent' AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2026-04-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-07-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND NOT T1.resolved_at IS NULL GROUP BY T2.user_id, T2.full_name ORDER BY AVG(((CAST(EXTRACT(EPOCH FROM CAST(T1.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) DESC NULLS LAST, T2.user_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-046",
+   "gold_sql": "SELECT COUNT(*) FROM users AS T1 JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND T1.is_active = 1 AND LOWER(T2.department) = 'sales' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-047",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM contacts AS T1 WHERE T1.tenant_id = :tenant_id AND (T1.email IS NULL OR TRIM(T1.email) = '')",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-048",
+   "gold_sql": "SELECT T1.name, COUNT(T3.activity_id) AS c1 FROM teams AS T1 LEFT JOIN users AS T2 ON T2.team_id = T1.team_id AND T2.tenant_id = :tenant_id LEFT JOIN activities AS T3 ON T3.owner_user_id = T2.user_id AND T3.tenant_id = :tenant_id AND LOWER(T3.activity_type) = 'call' AND T3.occurred_at >= '2025-01-01' AND T3.occurred_at < '2026-01-01' WHERE T1.tenant_id = :tenant_id GROUP BY T1.team_id, T1.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-049",
+   "gold_sql": "SELECT LOWER(T3.tier) AS c1, COUNT(*) AS c2 FROM subscriptions AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN plans AS T3 ON T1.plan_id = T3.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' AND LOWER(T2.lifecycle_stage) = 'customer' GROUP BY LOWER(T3.tier) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-050",
+   "gold_sql": "SELECT T3.region, COUNT(T1.invoice_id) AS c1 FROM invoices AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id JOIN countries AS T3 ON T2.country_code = T3.country_code WHERE T1.tenant_id = :tenant_id AND T1.issued_at >= '2026-01-01' AND T1.issued_at < '2026-04-01' GROUP BY T3.region LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-051",
+   "gold_sql": "SELECT T1.full_name, T2.name, ROUND(CAST(SUM(T3.amount * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM users AS T1 LEFT JOIN teams AS T2 ON T1.team_id = T2.team_id AND T2.tenant_id = :tenant_id JOIN deals AS T3 ON T1.user_id = T3.owner_user_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T3.currency_code = T4.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T1.role) = 'sales_rep' AND LOWER(T3.stage) = 'closed_won' AND T3.closed_at >= '2026-04-01' AND T3.closed_at < '2026-07-01' GROUP BY T1.user_id, T1.full_name, T2.name ORDER BY SUM(T3.amount * T4.usd_rate) DESC NULLS LAST, T1.user_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-052",
+   "gold_sql": "SELECT T1.name, T3.name, T4.full_name, ROUND(CAST(AVG(((CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN tickets AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id LEFT JOIN industries AS T3 ON T3.industry_id = T1.industry_id LEFT JOIN users AS T4 ON T4.user_id = T1.owner_user_id AND T4.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND DATE(T2.opened_at) >= '2025-01-01' AND DATE(T2.opened_at) < '2026-01-01' AND NOT T2.resolved_at IS NULL GROUP BY T1.account_id, T1.name, T3.name, T4.full_name ORDER BY AVG(((CAST(EXTRACT(EPOCH FROM CAST(T2.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T2.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24.0) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-053",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM deals AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.stage) = 'closed_won' AND T1.closed_at >= '2026-04-01' AND T1.closed_at < '2026-07-01' LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-054",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM activities AS T1 JOIN users AS T2 ON T1.owner_user_id = T2.user_id AND T2.tenant_id = :tenant_id JOIN teams AS T3 ON T2.team_id = T3.team_id AND T3.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND LOWER(T3.department) = 'sales' AND LOWER(T1.activity_type) = 'call' AND T1.occurred_at >= '2026-09-01' AND T1.occurred_at < '2026-10-01'",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-055",
+   "gold_sql": "SELECT T2.name, COUNT(*) AS c1 FROM accounts AS T1 JOIN industries AS T2 ON T1.industry_id = T2.industry_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.lifecycle_stage) = 'customer' GROUP BY T2.industry_id, T2.name ORDER BY c1 DESC NULLS LAST, T2.name ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-056",
+   "gold_sql": "SELECT LOWER(T1.channel) AS c1, COUNT(*) AS c2 FROM tickets AS T1 WHERE T1.tenant_id = :tenant_id AND LOWER(T1.priority) IN ('high', 'urgent') AND DATE(T1.opened_at) >= '2026-07-01' AND DATE(T1.opened_at) < '2026-10-01' GROUP BY LOWER(T1.channel) LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-057",
+   "gold_sql": "SELECT T2.name, COUNT(*) AS c1, SUM(T1.seats) AS c2 FROM subscriptions AS T1 JOIN plans AS T2 ON T1.plan_id = T2.plan_id WHERE T1.tenant_id = :tenant_id AND LOWER(T1.status) = 'active' GROUP BY T2.plan_id, T2.name LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-058",
+   "gold_sql": "SELECT T1.name, ROUND(CAST(SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) AS DECIMAL), 2) AS c1 FROM accounts AS T1 JOIN invoices AS T2 ON T2.account_id = T1.account_id AND T2.tenant_id = :tenant_id JOIN payments AS T3 ON T3.invoice_id = T2.invoice_id AND T3.tenant_id = :tenant_id JOIN currencies AS T4 ON T4.currency_code = T3.currency_code WHERE T1.tenant_id = :tenant_id AND LOWER(T3.status) = 'succeeded' AND T3.paid_at >= '2025-01-01' AND T3.paid_at < '2026-01-01' GROUP BY T1.account_id, T1.name ORDER BY SUM(T3.amount / NULLIF(100.0, 0) * T4.usd_rate) DESC NULLS LAST, T1.account_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-059",
+   "gold_sql": "SELECT T1.ticket_id, T1.subject, T2.name, ROUND(CAST(((CAST(EXTRACT(EPOCH FROM CAST(T1.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5)) * 24 AS DECIMAL), 2) AS c1 FROM tickets AS T1 JOIN accounts AS T2 ON T1.account_id = T2.account_id AND T2.tenant_id = :tenant_id WHERE T1.tenant_id = :tenant_id AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) >= (CAST(EXTRACT(EPOCH FROM CAST('2025-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) < (CAST(EXTRACT(EPOCH FROM CAST('2026-01-01' AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) AND NOT T1.resolved_at IS NULL ORDER BY (CAST(EXTRACT(EPOCH FROM CAST(T1.resolved_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) - (CAST(EXTRACT(EPOCH FROM CAST(T1.opened_at AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) DESC NULLS LAST, T1.ticket_id ASC NULLS FIRST LIMIT 10",
+   "method": "sqlglot",
+   "reason": null
+  },
+  {
+   "id": "saas-tenant-060",
+   "gold_sql": "SELECT COUNT(*) AS c1 FROM accounts AS T1 WHERE T1.tenant_id = :tenant_id AND EXISTS(SELECT 1 FROM deals AS T2 WHERE T2.tenant_id = :tenant_id AND T2.account_id = T1.account_id AND LOWER(T2.stage) = 'closed_won' AND T2.closed_at >= '2025-01-01' AND T2.closed_at < '2026-01-01') AND NOT EXISTS(SELECT 1 FROM activities AS T3 WHERE T3.tenant_id = :tenant_id AND T3.account_id = T1.account_id AND LOWER(T3.activity_type) IN ('call', 'meeting', 'demo') AND T3.occurred_at >= '2026-01-01' AND T3.occurred_at < '2026-04-01') LIMIT 100",
+   "method": "sqlglot",
+   "reason": null
+  }
+ ]
+}

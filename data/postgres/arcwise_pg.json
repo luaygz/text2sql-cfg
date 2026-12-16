@@ -1,0 +1,3002 @@
+{
+ "source": "data/bird/arcwise_plat_sql.json (Arcwise-Plat-SQL, ADR-003)",
+ "method": "sqlglot sqlite->postgres plus the rewrites of text2sql.data.postgres.gold; kept iff the PostgreSQL result on bird_minidev equals the SQLite gold's on the Mini-Dev copy",
+ "sqlglot_version": "30.23.0",
+ "clock": "2026-10-16 12:00:00",
+ "survivors_by_split": {
+  "dev": 312,
+  "test": 129
+ },
+ "items": [
+  {
+   "question_id": 5,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT COUNT(DISTINCT T2.\"cdscode\") FROM \"satscores\" AS T1 JOIN \"schools\" AS T2 ON T1.\"cds\" = T2.\"cdscode\" WHERE T2.\"virtual\" = 'F' AND T1.\"avgscrmath\" > 400 AND rtype = 'S'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 11,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T2.cdscode FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.cdscode = T2.cdscode WHERE T2.\"Enrollment (K-12)\" + T2.\"Enrollment (Ages 5-17)\" > 500 AND NOT school IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 12,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT MAX(CAST(f.\"Free Meal Count (Ages 5-17)\" AS DOUBLE PRECISION) / NULLIF(f.\"Enrollment (Ages 5-17)\", 0)) AS max_eligible_free_rate FROM frpm AS f JOIN satscores AS s ON f.\"cdscode\" = s.\"cds\" WHERE s.\"rtype\" = 'S' AND s.\"numtsttakr\" > 0 AND f.\"Enrollment (Ages 5-17)\" > 0 AND CAST(s.\"numge1500\" AS DOUBLE PRECISION) / NULLIF(s.\"numtsttakr\", 0) > 0.3",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 17,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT charternum, avgscrwrite, RANK() OVER (ORDER BY avgscrwrite DESC NULLS LAST) AS WritingScoreRank FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.cdscode = T2.cds WHERE T2.avgscrwrite > 499 AND NOT charternum IS NULL AND rtype = 'S'",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 23,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T1.school, T1.street FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.cdscode = T2.cdscode WHERE T2.\"Enrollment (K-12)\" - T2.\"Enrollment (Ages 5-17)\" > 30 AND NOT T1.school IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 24,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T2.\"School Name\" FROM satscores AS T1 INNER JOIN frpm AS T2 ON T1.cds = T2.cdscode WHERE CAST(T2.\"Free Meal Count (K-12)\" AS DOUBLE PRECISION) / NULLIF(T2.\"Enrollment (K-12)\", 0) > 0.1 AND T1.numge1500 > 0 AND rtype = 'S'",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 25,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT s.\"sname\", sc.\"fundingtype\" FROM satscores AS s JOIN schools AS sc ON s.\"cds\" = sc.\"cdscode\" WHERE sc.\"district\" LIKE 'Riverside%' AND s.rtype = 'S' GROUP BY s.\"sname\", sc.\"fundingtype\" HAVING AVG(s.\"avgscrmath\") > 400",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 26,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T1.\"School Name\", T2.street, T2.city, T2.state, T2.zip FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.cdscode = T2.cdscode WHERE T2.county = 'Monterey' AND T1.\"FRPM Count (Ages 5-17)\" > 800 AND T1.\"School Type\" = 'High Schools (Public)' AND NOT T2.school IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 27,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T2.school, T1.avgscrwrite, T2.phone FROM schools AS T2 LEFT JOIN satscores AS T1 ON T2.cdscode = T1.cds WHERE TO_CHAR(CAST(T2.opendate AS TIMESTAMP), 'YYYY') > '1991' OR TO_CHAR(CAST(T2.closeddate AS TIMESTAMP), 'YYYY') < '2000'",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 28,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T2.school, T2.doctype FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.cdscode = T2.cdscode WHERE T2.fundingtype = 'Locally funded' AND (T1.\"Enrollment (K-12)\" - T1.\"Enrollment (Ages 5-17)\") > (SELECT AVG(T3.\"Enrollment (K-12)\" - T3.\"Enrollment (Ages 5-17)\") FROM frpm AS T3 INNER JOIN schools AS T4 ON T3.cdscode = T4.cdscode WHERE T4.fundingtype = 'Locally funded')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 31,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT CAST(\"Free Meal Count (K-12)\" AS DOUBLE PRECISION) / NULLIF(\"Enrollment (K-12)\", 0) FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.cdscode = T2.cdscode WHERE NOT T2.school IS NULL ORDER BY \"Enrollment (K-12)\" DESC NULLS LAST LIMIT 2 OFFSET 9",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 36,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT s.admfname1, s.admlname1, s.admfname2, s.admlname2, s.admfname3, s.admlname3 FROM satscores AS t JOIN schools AS s ON t.cds = s.cdscode WHERE t.rtype = 'S' ORDER BY t.numge1500 DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 37,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT s.street, s.city, s.state, s.zip FROM schools AS s JOIN satscores AS sat ON s.cdscode = sat.cds WHERE sat.numtsttakr > 0 AND NOT sat.numge1500 IS NULL AND NOT sat.numtsttakr IS NULL AND rtype = 'S' AND CAST(sat.numge1500 AS DOUBLE PRECISION) / NULLIF(CAST(sat.numtsttakr AS DOUBLE PRECISION), 0) = (SELECT MIN(CAST(numge1500 AS DOUBLE PRECISION) / NULLIF(CAST(numtsttakr AS DOUBLE PRECISION), 0)) FROM satscores WHERE numtsttakr > 0 AND NOT numge1500 IS NULL AND NOT numtsttakr IS NULL AND rtype = 'S')",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 39,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT AVG(T1.numtsttakr) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.cdscode WHERE TO_CHAR(CAST(T2.opendate AS TIMESTAMP), 'YYYY') = '1980' AND T2.county = 'Fresno'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 40,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T2.phone FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.cdscode WHERE T2.district = 'Fresno Unified' AND NOT T1.avgscrread IS NULL AND rtype = 'S' ORDER BY T1.avgscrread ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 41,
+   "db_id": "california_schools",
+   "gold_sql": "WITH ranked AS (SELECT s.\"school\", s.\"virtual\", sc.\"cname\", RANK() OVER (PARTITION BY sc.\"cname\" ORDER BY sc.\"avgscrread\" DESC NULLS LAST) AS rnk FROM \"schools\" AS s JOIN \"satscores\" AS sc ON s.\"cdscode\" = sc.\"cds\" WHERE NOT sc.\"avgscrread\" IS NULL AND rtype = 'S') SELECT DISTINCT \"school\" FROM ranked WHERE \"virtual\" = 'F' AND rnk <= 5",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 45,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T2.school, T1.avgscrwrite FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.cdscode WHERE T2.admfname1 = 'Ricci' AND T2.admlname1 = 'Ulrich'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 48,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT CAST((SELECT COUNT(*) FROM schools WHERE county = 'Orange' AND doc = '54' AND statustype = 'Merged' AND NOT school IS NULL) AS DOUBLE PRECISION) / NULLIF((SELECT COUNT(*) FROM schools WHERE doc = '52' AND statustype = 'Merged' AND NOT school IS NULL), 0) AS ratio",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 50,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT s.\"mailstreet\" AS postal_street_address, s.\"school\" FROM \"satscores\" AS ss JOIN \"schools\" AS s ON ss.\"cds\" = s.\"cdscode\" WHERE ss.\"rtype\" = 'S' AND NOT ss.\"avgscrmath\" IS NULL ORDER BY ss.\"avgscrmath\" DESC NULLS LAST LIMIT 1 OFFSET 6",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 62,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT COUNT(T2.school) FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.cdscode = T2.cdscode WHERE T2.county = 'Los Angeles' AND T2.charter = 0 AND CAST(T1.\"Free Meal Count (K-12)\" AS DOUBLE PRECISION) * 100 / NULLIF(T1.\"Enrollment (K-12)\", 0) < 0.18",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 77,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T2.school, T1.\"FRPM Count (Ages 5-17)\" * 100 / NULLIF(T1.\"Enrollment (Ages 5-17)\", 0) FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.cdscode = T2.cdscode WHERE T2.county = 'Los Angeles' AND T2.gsserved = 'K-9'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 79,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT county, COUNT(virtual) FROM schools WHERE (county = 'San Diego' OR county = 'Santa Barbara') AND virtual = 'F' GROUP BY county ORDER BY COUNT(virtual) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 82,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT gsoffered FROM schools ORDER BY ABS(longitude) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 83,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT s.city, COUNT(*) AS school_count FROM schools AS s JOIN frpm AS f ON s.cdscode = f.cdscode WHERE s.gsoffered = 'K-8' AND f.\"NSLP Provision Status\" = 'Multiple Provision Types' GROUP BY s.city",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 85,
+   "db_id": "california_schools",
+   "gold_sql": "SELECT T1.\"Free Meal Count (K-12)\" * 100 / NULLIF(T1.\"Enrollment (K-12)\", 0), T1.\"District Code\" FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.cdscode = T2.cdscode WHERE T2.admfname1 = 'Alusine'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 89,
+   "db_id": "financial",
+   "gold_sql": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE T1.a3 = 'east Bohemia' AND T2.frequency = 'POPLATEK PO OBRATU'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 92,
+   "db_id": "financial",
+   "gold_sql": "SELECT COUNT(DISTINCT T2.district_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' AND T2.a11 BETWEEN 6000 AND 10000",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 93,
+   "db_id": "financial",
+   "gold_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'M' AND T2.a3 = 'north Bohemia' AND T2.a11 > 8000",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 94,
+   "db_id": "financial",
+   "gold_sql": "SELECT T1.account_id, (SELECT MAX(a11) - MIN(a11) FROM district) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T1.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T4.client_id = (SELECT client_id FROM client WHERE gender = 'F' ORDER BY birth_date ASC NULLS FIRST LIMIT 1) ORDER BY T2.a11 DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 95,
+   "db_id": "financial",
+   "gold_sql": "SELECT T1.account_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id INNER JOIN client AS T3 ON T2.client_id = T3.client_id INNER JOIN district AS T4 ON T4.district_id = T1.district_id WHERE T2.client_id = (SELECT client_id FROM client ORDER BY birth_date DESC NULLS LAST LIMIT 1) GROUP BY T4.a11, T1.account_id",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 98,
+   "db_id": "financial",
+   "gold_sql": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE TO_CHAR(CAST(T1.date AS TIMESTAMP), 'YYYY') = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 99,
+   "db_id": "financial",
+   "gold_sql": "SELECT T1.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE TO_CHAR(CAST(T2.date AS TIMESTAMP), 'YYYY') = '1993' AND T1.duration > 12 ORDER BY T1.amount DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 100,
+   "db_id": "financial",
+   "gold_sql": "SELECT COUNT(T2.client_id) FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.gender = 'F' AND TO_CHAR(CAST(T2.birth_date AS TIMESTAMP), 'YYYY') < '1950' AND T1.a2 = 'Sokolov'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 112,
+   "db_id": "financial",
+   "gold_sql": "SELECT DISTINCT d.a2 FROM \"client\" AS c JOIN \"disp\" AS di ON di.\"client_id\" = c.\"client_id\" JOIN \"account\" AS a ON a.\"account_id\" = di.\"account_id\" JOIN \"district\" AS d ON d.\"district_id\" = a.\"district_id\" WHERE c.\"gender\" = 'F' AND c.\"birth_date\" = '1976-01-29'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 115,
+   "db_id": "financial",
+   "gold_sql": "SELECT CAST(SUM(CAST(T1.gender = 'M' AS INT)) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.client_id), 0) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.a3 = 'south Bohemia' GROUP BY T2.a4 ORDER BY CAST(T2.a4 AS INT) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 116,
+   "db_id": "financial",
+   "gold_sql": "SELECT CAST((SUM(CASE WHEN T3.date = '1998-12-27' THEN T3.balance ELSE 0 END) - SUM(CASE WHEN T3.date = '1993-03-22' THEN T3.balance ELSE 0 END)) AS DOUBLE PRECISION) * 100 / NULLIF(SUM(CASE WHEN T3.date = '1993-03-22' THEN T3.balance ELSE 0 END), 0) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN trans AS T3 ON T3.account_id = T2.account_id WHERE T1.date = '1993-07-05'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 117,
+   "db_id": "financial",
+   "gold_sql": "SELECT (CAST(SUM(CASE WHEN status = 'A' THEN amount ELSE 0 END) AS DOUBLE PRECISION) * 100) / NULLIF(SUM(amount), 0) FROM loan",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 118,
+   "db_id": "financial",
+   "gold_sql": "SELECT CAST(SUM(CAST(status = 'C' AS INT)) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(account_id), 0) FROM loan WHERE amount < 100000",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 128,
+   "db_id": "financial",
+   "gold_sql": "SELECT T2.a2 FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' GROUP BY T2.district_id, T2.a2 ORDER BY COUNT(T1.client_id) DESC NULLS LAST LIMIT 9",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 129,
+   "db_id": "financial",
+   "gold_sql": "SELECT T1.a2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYDAJ' AND CAST(T3.date AS TEXT) LIKE '1996-01%' ORDER BY T3.amount DESC NULLS LAST LIMIT 10",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 136,
+   "db_id": "financial",
+   "gold_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.date BETWEEN '1995-01-01' AND '1997-12-31' AND T1.frequency = 'POPLATEK MESICNE' AND T2.amount >= 250000",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 137,
+   "db_id": "financial",
+   "gold_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T1.district_id = 1 AND (T3.status = 'C' OR T3.status = 'D')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 138,
+   "db_id": "financial",
+   "gold_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'M' AND T2.a15 = (SELECT T3.a15 FROM district AS T3 ORDER BY T3.a15 DESC NULLS LAST LIMIT 1 OFFSET 1)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 145,
+   "db_id": "financial",
+   "gold_sql": "SELECT T1.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE TO_CHAR(CAST(T1.date AS TIMESTAMP), 'YYYY') = '1998' AND T1.operation = 'VYBER KARTOU' AND T1.amount < (SELECT AVG(amount) FROM trans WHERE TO_CHAR(CAST(date AS TIMESTAMP), 'YYYY') = '1998')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 149,
+   "db_id": "financial",
+   "gold_sql": "SELECT DISTINCT T3.\"type\" FROM \"district\" AS T1 JOIN \"account\" AS T2 ON T1.\"district_id\" = T2.\"district_id\" JOIN \"disp\" AS T3 ON T2.\"account_id\" = T3.\"account_id\" WHERE T3.\"type\" <> 'OWNER' AND T1.\"a11\" > 8000 AND T1.\"a11\" <= 9000",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 152,
+   "db_id": "financial",
+   "gold_sql": "SELECT AVG(T1.a15) FROM district AS T1 WHERE T1.district_id IN (SELECT DISTINCT T2.district_id FROM account AS T2 WHERE TO_CHAR(CAST(T2.date AS TIMESTAMP), 'YYYY') >= '1997') AND T1.a15 > 4000",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 159,
+   "db_id": "financial",
+   "gold_sql": "SELECT T4.* FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id = T3.account_id INNER JOIN trans AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 3356 AND T4.operation = 'VYBER'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 168,
+   "db_id": "financial",
+   "gold_sql": "SELECT CAST(SUM(CAST(T2.gender = 'F' AS INT)) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T2.client_id), 0) FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T1.a11 > 10000",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 169,
+   "db_id": "financial",
+   "gold_sql": "SELECT CAST((SUM(CASE WHEN TO_CHAR(CAST(T1.date AS TIMESTAMP), 'YYYY') = '1997' THEN T1.amount ELSE 0 END) - SUM(CASE WHEN TO_CHAR(CAST(T1.date AS TIMESTAMP), 'YYYY') = '1996' THEN T1.amount ELSE 0 END)) AS DOUBLE PRECISION) * 100 / NULLIF(SUM(CASE WHEN TO_CHAR(CAST(T1.date AS TIMESTAMP), 'YYYY') = '1996' THEN T1.amount ELSE 0 END), 0) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T3.account_id = T2.account_id INNER JOIN client AS T4 ON T4.client_id = T3.client_id WHERE T4.gender = 'M' AND T3.type = 'OWNER'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 173,
+   "db_id": "financial",
+   "gold_sql": "SELECT T1.frequency, T2.k_symbol FROM account AS T1 INNER JOIN (SELECT account_id, k_symbol, SUM(amount) AS total_amount FROM \"order\" GROUP BY account_id, k_symbol) AS T2 ON T1.account_id = T2.account_id WHERE T1.account_id = 3 AND T2.total_amount = 3539",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 186,
+   "db_id": "financial",
+   "gold_sql": "SELECT CAST(SUM(CAST(T1.gender = 'M' AS INT)) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.client_id), 0) FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id = T3.account_id WHERE T3.frequency = 'POPLATEK TYDNE'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 189,
+   "db_id": "financial",
+   "gold_sql": "SELECT T3.account_id FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN account AS T3 ON T2.district_id = T3.district_id INNER JOIN disp AS T4 ON T1.client_id = T4.client_id AND T4.account_id = T3.account_id WHERE T1.gender = 'F' ORDER BY T1.birth_date ASC NULLS FIRST, T2.a11 ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 192,
+   "db_id": "financial",
+   "gold_sql": "SELECT AVG(T2.amount) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.status IN ('C', 'D') AND T1.frequency = 'POPLATEK PO OBRATU'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 194,
+   "db_id": "financial",
+   "gold_sql": "SELECT T1.client_id, (CAST(TO_CHAR(CAST(CURRENT_TIMESTAMP AS TIMESTAMP), 'YYYY') AS INT) - CAST(TO_CHAR(CAST(T3.birth_date AS TIMESTAMP), 'YYYY') AS INT)) - CASE WHEN TO_CHAR(CAST(CURRENT_TIMESTAMP AS TIMESTAMP), 'MM-DD') < TO_CHAR(CAST(T3.birth_date AS TIMESTAMP), 'MM-DD') THEN 1 ELSE 0 END AS age FROM disp AS T1 JOIN card AS T2 ON T2.disp_id = T1.disp_id JOIN client AS T3 ON T3.client_id = T1.client_id WHERE T2.type = 'gold' AND T1.type = 'OWNER'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 195,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT T.bond_type FROM (SELECT bond_type, COUNT(bond_id) FROM bond GROUP BY bond_type ORDER BY COUNT(bond_id) DESC NULLS LAST LIMIT 1) AS T",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 197,
+   "db_id": "toxicology",
+   "gold_sql": "WITH oxygen_atoms_per_molecule AS (SELECT atom.molecule_id, SUM(CAST(atom.element = 'o' AS INT)) AS oxygen_count FROM atom GROUP BY atom.molecule_id), single_bond_molecules AS (SELECT DISTINCT bond.molecule_id FROM bond WHERE bond.bond_type = '-') SELECT AVG(oxygen_atoms_per_molecule.oxygen_count) AS average_oxygen_atoms FROM single_bond_molecules JOIN oxygen_atoms_per_molecule ON single_bond_molecules.molecule_id = oxygen_atoms_per_molecule.molecule_id",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 198,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN T1.bond_type = '-' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) / NULLIF(COUNT(DISTINCT T1.molecule_id), 0) FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 200,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T2.molecule_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '#' AND T2.label = '+'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 201,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.element = 'c' THEN T1.atom_id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T1.atom_id), 0) FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.bond_type = '='",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 206,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR004_8_9'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 207,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_type = '='",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 208,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT T.label FROM (SELECT T2.label, COUNT(T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'h' GROUP BY T2.label ORDER BY COUNT(T2.molecule_id) DESC NULLS LAST LIMIT 1) AS t",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 212,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT a.\"element\" FROM \"atom\" AS \"a\" JOIN \"molecule\" AS \"m\" ON a.\"molecule_id\" = m.\"molecule_id\" WHERE m.\"label\" = '-' GROUP BY a.\"element\" HAVING COUNT(*) = (SELECT MIN(cnt) FROM (SELECT COUNT(*) AS cnt FROM \"atom\" AS \"a2\" JOIN \"molecule\" AS \"m2\" ON a2.\"molecule_id\" = m2.\"molecule_id\" WHERE m2.\"label\" = '-' GROUP BY a2.\"element\"))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 213,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T1.bond_type FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.atom_id = 'TR004_8' AND T2.atom_id2 = 'TR004_20' OR T2.atom_id2 = 'TR004_8' AND T2.atom_id = 'TR004_20'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 215,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT COUNT(DISTINCT CASE WHEN atom.element = 'i' THEN atom.atom_id ELSE NULL END) AS iodine_nums, COUNT(DISTINCT CASE WHEN atom.element = 's' THEN atom.atom_id ELSE NULL END) AS sulfur_nums FROM atom WHERE atom.molecule_id IN (SELECT DISTINCT bond.molecule_id FROM bond WHERE bond.bond_type = '-')",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 218,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT 100 - CAST(COUNT(DISTINCT CASE WHEN T1.element = 'f' THEN T2.molecule_id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T2.molecule_id), 0) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 219,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.label = '+' THEN T2.molecule_id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T2.molecule_id), 0) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '#'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 220,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR000' ORDER BY T.element NULLS FIRST LIMIT 3",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 226,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT ROUND(CAST(CAST(COUNT(CASE WHEN T.bond_type = '=' THEN T.bond_id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T.bond_id), 0) AS DECIMAL), 5) FROM bond AS T WHERE T.molecule_id = 'TR008'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 227,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT ROUND(CAST(CAST(COUNT(CASE WHEN T.label = '+' THEN T.molecule_id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T.molecule_id), 0) AS DECIMAL), 3) FROM molecule AS t",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 228,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT ROUND(CAST(CAST(COUNT(CASE WHEN T.element = 'h' THEN T.atom_id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T.atom_id), 0) AS DECIMAL), 4) FROM atom AS T WHERE T.molecule_id = 'TR206'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 230,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T1.element, T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.molecule_id = 'TR060'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 231,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT T.bond_type FROM (SELECT T1.bond_type, COUNT(T1.molecule_id) FROM bond AS T1 WHERE T1.molecule_id = 'TR010' GROUP BY T1.bond_type ORDER BY COUNT(T1.molecule_id) DESC NULLS LAST LIMIT 1) AS T",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 232,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T2.molecule_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '-' AND T2.label = '-' ORDER BY T2.molecule_id NULLS FIRST LIMIT 3",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 234,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT COUNT(DISTINCT bond_id) FROM connected WHERE atom_id = 'TR009_12' OR atom_id2 = 'TR009_12'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 236,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT T1.bond_type, T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.bond_id = 'TR001_6_9'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 240,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR004'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 243,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id IN (SELECT T3.bond_id FROM connected AS T3 INNER JOIN atom AS T4 ON T3.atom_id = T4.atom_id WHERE T4.element = 'p') AND T1.element = 'n'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 244,
+   "db_id": "toxicology",
+   "gold_sql": "WITH sub AS (SELECT T.molecule_id, COUNT(T.bond_type) AS cnt FROM bond AS T WHERE T.bond_type = '=' GROUP BY T.molecule_id) SELECT T1.label FROM molecule AS T1 INNER JOIN sub AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.cnt = (SELECT MAX(cnt) FROM sub)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 245,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT CAST(COUNT(T2.bond_id) AS DOUBLE PRECISION) / NULLIF(COUNT(T1.atom_id), 0) FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'i'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 247,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE NOT T.atom_id IN (SELECT DISTINCT atom_id FROM connected)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 248,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T2.atom_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_type = '#' AND T3.molecule_id = 'TR041'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 249,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR144_8_19'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 253,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id = T3.atom_id WHERE T1.bond_type = '#'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 255,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT ROUND(CAST(CAST(COUNT(CASE WHEN T2.label = '+' THEN T1.bond_id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.bond_id), 0) AS DECIMAL), 5) FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '-'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 260,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT COUNT(*) FROM atom WHERE molecule_id IN (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '#') AND molecule_id IN (SELECT DISTINCT molecule_id FROM atom WHERE element IN ('p', 'br'))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 263,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T.element = 'cl' THEN T.atom_id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T.atom_id), 0) FROM atom AS T WHERE molecule_id IN (SELECT DISTINCT molecule.molecule_id FROM molecule JOIN bond ON molecule.molecule_id = bond.molecule_id AND bond.bond_type = '-')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 268,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR001_10_11'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 273,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T1.element = 'cl' THEN T1.element ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.element), 0) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 282,
+   "db_id": "toxicology",
+   "gold_sql": "WITH SubQuery AS (SELECT DISTINCT T1.atom_id, T1.element, T1.molecule_id, T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.molecule_id = 'TR006') SELECT CAST(COUNT(CASE WHEN element = 'h' THEN atom_id ELSE NULL END) AS DOUBLE PRECISION) / NULLIF((CASE WHEN COUNT(atom_id) = 0 THEN NULL ELSE COUNT(atom_id) END), 0) AS ratio, label FROM SubQuery GROUP BY label",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 327,
+   "db_id": "toxicology",
+   "gold_sql": "SELECT T.molecule_id FROM (SELECT T1.molecule_id, COUNT(T2.atom_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.label = '-' GROUP BY T1.molecule_id HAVING COUNT(T2.atom_id) > 5) AS t",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 340,
+   "db_id": "card_games",
+   "gold_sql": "SELECT id FROM cards WHERE NOT cardkingdomfoilid IS NULL AND NOT cardkingdomid IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 341,
+   "db_id": "card_games",
+   "gold_sql": "SELECT id FROM cards WHERE bordercolor = 'borderless' AND (cardkingdomfoilid IS NULL OR cardkingdomid IS NULL)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 344,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT T1.id FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T2.format = 'gladiator' AND T2.status = 'Banned' AND T1.rarity = 'mythic'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 345,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT T2.status FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.type = 'Artifact' AND T2.format = 'vintage' AND T1.side IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 346,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T1.id, T1.artist FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T2.status = 'Legal' AND T2.format = 'commander' AND (T1.power IS NULL OR T1.power = '*')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 347,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T1.id, T2.text, T1.hascontentwarning FROM cards AS T1 LEFT JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.artist = 'Stephen Daniele'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 349,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT c.name, c.artist, c.ispromo FROM cards AS c INNER JOIN (SELECT uuid FROM rulings GROUP BY uuid HAVING COUNT(id) = (SELECT MAX(ruling_count) FROM (SELECT COUNT(id) AS ruling_count FROM rulings GROUP BY uuid))) AS max_rulings ON c.uuid = max_rulings.uuid",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 352,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.language = 'Chinese Simplified' THEN T1.id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T1.id), 0) FROM cards AS T1 LEFT JOIN foreign_data AS T2 ON T1.uuid = T2.uuid",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 356,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(*) FROM cards WHERE power = '*'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 358,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT bordercolor FROM cards WHERE name = 'Ancestor''s Chosen'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 366,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Benalish Knight'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 368,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN bordercolor = 'borderless' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(id), 0) FROM cards",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 371,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.language = 'French' THEN T1.id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T1.id), 0) FROM cards AS T1 LEFT JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.isstoryspotlight = 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 377,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(id) FROM cards WHERE originaltype = 'Summon - Angel' AND subtypes <> 'Angel'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 379,
+   "db_id": "card_games",
+   "gold_sql": "SELECT id FROM cards WHERE dueldeck = 'a'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 383,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T2.status = 'Banned' AND T1.bordercolor = 'white'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 391,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.originaltype = 'Artifact' AND T1.colors = 'B'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 402,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN istextless = 1 AND isstoryspotlight = 1 THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(id), 0) FROM cards",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 405,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(T1.id) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setcode WHERE T2.language = 'Portuguese (Brazil)' AND T1.block = 'Commander'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 407,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T1.subtypes, T1.supertypes FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.language = 'German' AND NOT T1.subtypes IS NULL AND NOT T1.supertypes IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 408,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE (T1.power IS NULL OR T1.power = '*') AND T2.text LIKE '%triggered ability%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 409,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid INNER JOIN rulings AS T3 ON T1.uuid = T3.uuid WHERE T2.format = 'premodern' AND T3.text = 'This is a triggered mana ability.' AND T1.side IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 412,
+   "db_id": "card_games",
+   "gold_sql": "SELECT name FROM foreign_data WHERE uuid IN (SELECT uuid FROM cards WHERE types = 'Creature' AND layout = 'normal' AND bordercolor = 'black' AND artist = 'Matthew D. Wilson') AND language = 'French'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 414,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setcode WHERE T1.block = 'Ravnica' AND T1.basesetsize = 180",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 415,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN T1.hascontentwarning = 0 THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.id), 0) FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T2.format = 'commander' AND T2.status = 'Legal'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 416,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.language = 'French' THEN T1.id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T1.id), 0) FROM cards AS T1 LEFT JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.power IS NULL OR T1.power = '*'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 422,
+   "db_id": "card_games",
+   "gold_sql": "SELECT language FROM foreign_data WHERE multiverseid = 149934",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 424,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN istextless = 1 AND layout = 'normal' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(*), 0) FROM cards",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 427,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setcode WHERE T1.mcmname = 'Archenemy' AND T2.setcode = 'ARC'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 440,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT language FROM foreign_data WHERE name = 'A Pedra Fellwar'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 459,
+   "db_id": "card_games",
+   "gold_sql": "SELECT name FROM cards WHERE name IN ('Serra Angel', 'Shrine Keeper') ORDER BY convertedmanacost DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 462,
+   "db_id": "card_games",
+   "gold_sql": "SELECT translation FROM set_translations WHERE setcode IN (SELECT setcode FROM cards WHERE name = 'Ancestor''s Chosen') AND language = 'Italian'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 465,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT T3.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setcode = T1.setcode INNER JOIN sets AS T3 ON T3.code = T1.setcode WHERE T1.name = 'Ancestor''s Chosen' AND T2.language = 'Korean'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 466,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setcode = T1.setcode WHERE T2.translation = 'Hauptset Zehnte Edition' AND T1.artist = 'Adam Rex'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 468,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T2.translation FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setcode = T1.code WHERE T1.name = 'Eighth Edition' AND T2.language = 'Chinese Simplified'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 469,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT T2.name FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setcode WHERE T1.name = 'Angel of Mercy' AND NOT T2.mtgocode IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 472,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setcode = T1.code WHERE T1.block = 'Ice Age' AND T2.language = 'Italian' AND NOT T2.translation IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 473,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CASE WHEN SUM(isforeignonly) > 0 THEN 'YES' ELSE 'NO' END FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setcode WHERE T1.name = 'Adarkar Valkyrie'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 474,
+   "db_id": "card_games",
+   "gold_sql": "SELECT COUNT(T1.id) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setcode = T1.code WHERE NOT T2.translation IS NULL AND T1.basesetsize < 100 AND T2.language = 'Italian'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 477,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T1.artist FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setcode WHERE (T2.name = 'Coldsnap' AND T1.artist = 'Chippy') OR (T2.name = 'Coldsnap' AND T1.artist = 'Aaron Miller') OR (T2.name = 'Coldsnap' AND T1.artist = 'Jeremy Jarvis') GROUP BY T1.artist",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 479,
+   "db_id": "card_games",
+   "gold_sql": "SELECT SUM(CASE WHEN T1.power = '*' OR T1.power IS NULL THEN 1 ELSE 0 END) FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setcode WHERE T2.name = 'Coldsnap' AND T1.convertedmanacost > 5",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 480,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T2.flavortext FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.name = 'Ancestor''s Chosen' AND T2.language = 'Italian'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 483,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT T1.text FROM foreign_data AS T1 INNER JOIN cards AS T2 ON T2.uuid = T1.uuid INNER JOIN sets AS T3 ON T3.code = T2.setcode WHERE T3.name = 'Coldsnap' AND T1.language = 'Italian'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 484,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T1.name FROM foreign_data AS T1 INNER JOIN cards AS T2 ON T2.uuid = T1.uuid INNER JOIN sets AS T3 ON T3.code = T2.setcode WHERE T3.name = 'Coldsnap' AND T1.language = 'Italian' AND T2.convertedmanacost = (SELECT MAX(convertedmanacost) FROM cards JOIN sets ON cards.setcode = sets.code WHERE sets.name = 'Coldsnap')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 486,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN T1.convertedmanacost = 7 THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.id), 0) FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setcode WHERE T2.name = 'Coldsnap'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 487,
+   "db_id": "card_games",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN NOT T1.cardkingdomfoilid IS NULL AND NOT T1.cardkingdomid IS NULL THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.id), 0) FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setcode WHERE T2.name = 'Coldsnap'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 522,
+   "db_id": "card_games",
+   "gold_sql": "SELECT T1.name, T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.edhrecrank = 1 AND T2.status = 'Banned' GROUP BY T1.name, T2.format",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 528,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT T2.name, CASE WHEN T1.status = 'Legal' THEN T1.format ELSE NULL END FROM legalities AS T1 INNER JOIN cards AS T2 ON T2.uuid = T1.uuid WHERE T2.setcode IN (SELECT code FROM sets WHERE name = 'Hour of Devastation')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 529,
+   "db_id": "card_games",
+   "gold_sql": "SELECT name FROM cards WHERE uuid IN (SELECT DISTINCT uuid FROM foreign_data WHERE language LIKE 'Korean' EXCEPT SELECT DISTINCT uuid FROM foreign_data WHERE language LIKE '%Japanese%')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 530,
+   "db_id": "card_games",
+   "gold_sql": "SELECT DISTINCT T1.frameversion, T1.name, CASE WHEN T2.status = 'Banned' THEN 'YES' ELSE 'NO' END FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.artist = 'Allen Williams'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 531,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT displayname FROM users WHERE displayname IN ('Harlan', 'Jarrod Dixon') AND reputation = (SELECT MAX(reputation) FROM users WHERE displayname IN ('Harlan', 'Jarrod Dixon'))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 537,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT COUNT(T1.id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.owneruserid = T2.id WHERE T2.displayname = 'csgillespie'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 539,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.displayname FROM posts AS T1 INNER JOIN users AS T2 ON T1.owneruserid = T2.id WHERE T1.title = 'Eliciting priors from experts'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 544,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.displayname FROM posts AS T1 INNER JOIN users AS T2 ON T1.lasteditoruserid = T2.id WHERE T1.title = 'Examples for teaching: Correlation does not mean causation'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 547,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT COUNT(T1.id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.owneruserid = T2.id WHERE T1.score >= 20 AND T2.age > 65",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 549,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.body FROM tags AS T1 INNER JOIN posts AS T2 ON T2.id = T1.excerptpostid WHERE T1.tagname = 'bayesian'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 555,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT AVG(T1.score) FROM posts AS T1 INNER JOIN users AS T2 ON T1.owneruserid = T2.id WHERE T2.displayname = 'csgillespie'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 557,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN T2.age > 65 THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.id), 0) FROM posts AS T1 LEFT JOIN users AS T2 ON T1.owneruserid = T2.id WHERE T1.score > 5",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 567,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT COUNT(T1.id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.id = T2.owneruserid WHERE T1.displayname = 'Tiago Pasqualini'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 568,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T1.displayname FROM users AS T1 INNER JOIN votes AS T2 ON T1.id = T2.userid WHERE T2.id = 6347",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 571,
+   "db_id": "codebase_community",
+   "gold_sql": "WITH count_votes AS (SELECT COUNT(*) AS vote_count FROM votes WHERE userid = 24), count_posts AS (SELECT COUNT(*) AS post_count FROM posts WHERE owneruserid = 24) SELECT CAST(post_count AS DOUBLE PRECISION) / NULLIF(CAST(vote_count AS DOUBLE PRECISION), 0) AS ratio FROM count_posts CROSS JOIN count_votes",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 572,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT viewcount FROM posts WHERE title = 'Integration of Weka and/or RapidMiner into Informatica PowerCenter/Developer'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 573,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT text FROM comments WHERE score = 17",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 576,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T1.displayname FROM users AS T1 INNER JOIN comments AS T2 ON T1.id = T2.userid WHERE T2.text = 'thank you user93!'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 578,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T1.displayname, T1.reputation FROM users AS T1 INNER JOIN posts AS T2 ON T1.id = T2.owneruserid WHERE T2.title = 'Understanding what Dassault iSight is doing?'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 581,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.displayname FROM posts AS T1 INNER JOIN users AS T2 ON T1.owneruserid = T2.id WHERE T1.title = 'Open source tools for visualizing multi-dimensional data?'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 584,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.comment FROM posts AS T1 INNER JOIN posthistory AS T2 ON T1.id = T2.postid WHERE T1.title = 'Why square the difference instead of taking the absolute value in standard deviation?'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 586,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T3.displayname FROM posts AS T1 INNER JOIN votes AS T2 ON T1.id = T2.postid INNER JOIN users AS T3 ON T3.id = T2.userid WHERE T2.bountyamount = 50 AND T1.title LIKE '%variance%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 587,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT AVG(T2.viewcount), T2.title, T1.text FROM comments AS T1 INNER JOIN posts AS T2 ON T2.id = T1.postid WHERE T2.tags = '<humor>' GROUP BY T2.title, T1.text",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 592,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT COUNT(userid) FROM (SELECT userid, COUNT(name) AS num FROM badges GROUP BY userid) AS T WHERE T.num > 5",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 595,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.userid FROM users AS T1 INNER JOIN posthistory AS T2 ON T1.id = T2.userid INNER JOIN posts AS T3 ON T2.postid = T3.id WHERE T1.views >= 100 GROUP BY T2.userid HAVING COUNT(DISTINCT T2.posthistorytypeid) = 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 598,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN TO_CHAR(CAST(date AS TIMESTAMP), 'YYYY') = '2010' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(id), 0) - CAST(SUM(CASE WHEN TO_CHAR(CAST(date AS TIMESTAMP), 'YYYY') = '2011' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(id), 0) FROM badges WHERE name = 'Student'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 629,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN TO_CHAR(CAST(creationdate AS TIMESTAMP), 'YYYY') = '2010' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) / NULLIF(SUM(CASE WHEN TO_CHAR(CAST(creationdate AS TIMESTAMP), 'YYYY') = '2011' THEN 1 ELSE 0 END), 0) FROM votes",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 633,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT p.id FROM posts AS p JOIN users AS u ON p.owneruserid = u.id WHERE u.displayname = 'slashnick' ORDER BY p.answercount DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 634,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T1.displayname, SUM(T2.viewcount) FROM users AS T1 INNER JOIN posts AS T2 ON T1.id = T2.owneruserid WHERE T1.displayname = 'Harvey Motulsky' OR T1.displayname = 'Noah Snyder' GROUP BY T1.displayname ORDER BY SUM(T2.viewcount) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 637,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT DISTINCT p.\"tags\" FROM \"posts\" AS p JOIN \"users\" AS u ON u.\"id\" = p.\"owneruserid\" WHERE u.\"displayname\" = 'Mark Meckes' AND p.\"commentcount\" = 0 AND NOT p.\"tags\" IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 639,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN T3.tagname = 'r' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.id), 0) FROM users AS T1 INNER JOIN posthistory AS T2 ON T1.id = T2.userid INNER JOIN tags AS T3 ON T3.excerptpostid = T2.postid WHERE T1.displayname = 'Community'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 640,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT SUM(CASE WHEN u.displayname = 'Mornington' THEN p.viewcount ELSE 0 END) - SUM(CASE WHEN u.displayname = 'Amos' THEN p.viewcount ELSE 0 END) FROM posts AS p JOIN users AS u ON p.owneruserid = u.id WHERE u.displayname IN ('Mornington', 'Amos') AND NOT p.viewcount IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 665,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT CAST(COUNT(T1.id) AS DOUBLE PRECISION) / NULLIF(12, 0) FROM postlinks AS T1 INNER JOIN posts AS T2 ON T1.postid = T2.id WHERE T2.answercount <= 2 AND TO_CHAR(CAST(T1.creationdate AS TIMESTAMP), 'YYYY') = '2010'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 669,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.creationdate FROM users AS T1 INNER JOIN votes AS T2 ON T1.id = T2.userid WHERE T1.displayname = 'chl' ORDER BY T2.creationdate NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 671,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT DISTINCT u.displayname FROM users AS u JOIN badges AS b ON u.id = b.userid WHERE b.name = 'Autobiographer' AND b.date = (SELECT MIN(date) FROM badges WHERE name = 'Autobiographer')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 672,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.id = T2.owneruserid WHERE T1.location = 'United Kingdom' AND T2.favoritecount >= 4",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 678,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.id, T2.title FROM users AS T1 INNER JOIN posts AS T2 ON T1.id = T2.owneruserid WHERE T1.displayname = 'Harvey Motulsky' ORDER BY T2.viewcount DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 682,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT p.\"id\", u.\"displayname\" FROM \"posts\" AS p JOIN \"users\" AS u ON u.\"id\" = p.\"owneruserid\" WHERE TO_CHAR(CAST(p.\"creaiondate\" AS TIMESTAMP), 'YYYY') = '2010' ORDER BY p.\"favoritecount\" DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 685,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.viewcount, T3.displayname FROM posthistory AS T1 INNER JOIN posts AS T2 ON T1.postid = T2.id INNER JOIN users AS T3 ON T2.lasteditoruserid = T3.id WHERE T1.text = 'Computer Game Datasets'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 687,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT COUNT(T2.id) FROM posts AS T1 INNER JOIN comments AS T2 ON T1.id = T2.postid GROUP BY T1.id ORDER BY T1.score DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 694,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT c.text, u.displayname FROM comments AS c JOIN posts AS p ON c.postid = p.id LEFT JOIN users AS u ON c.userid = u.id WHERE p.title = 'Analysing wind data with R' ORDER BY c.creationdate DESC NULLS LAST LIMIT 10",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 704,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT excerptpostid, wikipostid FROM tags WHERE tagname = 'sample'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 705,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT T2.reputation, T2.upvotes FROM comments AS T1 INNER JOIN users AS T2 ON T1.userid = T2.id WHERE T1.text = 'fine, you win :)'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 707,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT text FROM comments WHERE postid IN (SELECT id FROM posts WHERE viewcount BETWEEN 100 AND 150) ORDER BY score DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 710,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT COUNT(T1.id) FROM comments AS T1 INNER JOIN posts AS T2 ON T1.postid = T2.id WHERE T2.commentcount = 1 AND T1.score = 0",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 716,
+   "db_id": "codebase_community",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.upvotes = 0 THEN T1.id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T1.id), 0) AS per FROM users AS T1 INNER JOIN comments AS T2 ON T1.id = T2.userid WHERE T2.score BETWEEN 5 AND 10",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 717,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 719,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.height_cm > 200",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 723,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Blue'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 724,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Blond'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 726,
+   "db_id": "superhero",
+   "gold_sql": "SELECT superhero_name FROM superhero AS s JOIN publisher AS p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND NOT s.height_cm IS NULL AND s.height_cm <> 0 ORDER BY s.height_cm DESC NULLS LAST",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 728,
+   "db_id": "superhero",
+   "gold_sql": "SELECT colour.colour AS EyeColor, COUNT(superhero.id) AS Count, RANK() OVER (ORDER BY COUNT(superhero.id) DESC NULLS LAST) AS PopularityRank FROM superhero INNER JOIN colour ON superhero.eye_colour_id = colour.id INNER JOIN publisher ON superhero.publisher_id = publisher.id WHERE publisher.publisher_name = 'Marvel Comics' GROUP BY colour.colour",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 730,
+   "db_id": "superhero",
+   "gold_sql": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS(SELECT 1 FROM hero_power AS T2 INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.id = T2.hero_id) AND EXISTS(SELECT 1 FROM publisher AS T4 WHERE T4.publisher_name = 'Marvel Comics' AND T1.publisher_id = T4.id)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 732,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 733,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN colour AS T3 ON T1.eye_colour_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.colour = 'Gold'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 736,
+   "db_id": "superhero",
+   "gold_sql": "SELECT s.superhero_name FROM superhero AS s JOIN hero_attribute AS ha ON s.id = ha.hero_id JOIN attribute AS a ON ha.attribute_id = a.id WHERE a.attribute_name = 'Intelligence' AND ha.attribute_value = (SELECT MIN(attribute_value) FROM hero_attribute WHERE attribute_id = (SELECT id FROM attribute WHERE attribute_name = 'Intelligence'))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 737,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.superhero_name = 'Copycat'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 738,
+   "db_id": "superhero",
+   "gold_sql": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS(SELECT 1 FROM hero_attribute AS T2 INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Durability' AND T2.attribute_value < 50 AND T1.id = T2.hero_id)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 739,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Death Touch'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 740,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id INNER JOIN gender AS T4 ON T1.gender_id = T4.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = 100 AND T4.gender = 'Female'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 743,
+   "db_id": "superhero",
+   "gold_sql": "SELECT (CAST(COUNT(*) AS DOUBLE PRECISION) * 100 / NULLIF((SELECT COUNT(*) FROM superhero), 0)), SUM(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN alignment AS T3 ON T3.id = T1.alignment_id WHERE T3.alignment = 'Bad'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 744,
+   "db_id": "superhero",
+   "gold_sql": "SELECT CASE WHEN marvel_cnt > dc_cnt THEN 'Marvel Comics' ELSE 'DC Comics' END AS publisher_with_more_superheroes, marvel_cnt - dc_cnt AS difference FROM (SELECT SUM(CASE WHEN p.\"publisher_name\" = 'Marvel Comics' THEN 1 END) AS marvel_cnt, SUM(CASE WHEN p.\"publisher_name\" = 'DC Comics' THEN 1 END) AS dc_cnt FROM \"superhero\" AS s JOIN \"publisher\" AS p ON s.\"publisher_id\" = p.\"id\") AS t",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 745,
+   "db_id": "superhero",
+   "gold_sql": "SELECT id FROM publisher WHERE publisher_name = 'Star Trek'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 747,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(id) FROM superhero WHERE full_name IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 750,
+   "db_id": "superhero",
+   "gold_sql": "SELECT AVG(weight_kg) FROM superhero AS s JOIN gender AS g ON s.gender_id = g.id WHERE g.gender = 'Female' AND weight_kg > 0",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 751,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T3.id = T2.power_id INNER JOIN gender AS T4 ON T4.id = T1.gender_id WHERE T4.gender = 'Male'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 753,
+   "db_id": "superhero",
+   "gold_sql": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'No Colour'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 758,
+   "db_id": "superhero",
+   "gold_sql": "SELECT DISTINCT T3.colour FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T1.height_cm = 185 AND T2.race = 'Human'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 760,
+   "db_id": "superhero",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.id), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.height_cm BETWEEN 150 AND 180",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 761,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id WHERE T2.gender = 'Male' AND T1.weight_kg * 100 > (SELECT AVG(weight_kg) FROM superhero WHERE weight_kg > 0) * 79",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 764,
+   "db_id": "superhero",
+   "gold_sql": "SELECT DISTINCT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 765,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Stealth'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 766,
+   "db_id": "superhero",
+   "gold_sql": "WITH max_strength AS (SELECT attribute_id, MAX(attribute_value) AS attribute_value FROM hero_attribute INNER JOIN attribute ON attribute_id = attribute.id WHERE attribute.attribute_name = 'Strength' GROUP BY 1) SELECT DISTINCT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN max_strength AS T3 ON T2.attribute_id = T3.attribute_id AND T2.attribute_value = T3.attribute_value",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 769,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T3.id = T2.attribute_id INNER JOIN publisher AS T4 ON T4.id = T1.publisher_id WHERE T4.publisher_name = 'Dark Horse Comics' AND T3.attribute_name = 'Durability' ORDER BY T2.attribute_value DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 772,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.eye_colour_id, T1.hair_colour_id, T1.skin_colour_id FROM superhero AS T1 INNER JOIN publisher AS T2 ON T2.id = T1.publisher_id INNER JOIN gender AS T3 ON T3.id = T1.gender_id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.gender = 'Female'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 773,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name, T2.publisher_name FROM superhero AS T1 LEFT JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.eye_colour_id = T1.hair_colour_id AND T1.eye_colour_id = T1.skin_colour_id",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 775,
+   "db_id": "superhero",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T3.colour = 'Blue' THEN T1.id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.id), 0) FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.gender = 'Female'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 779,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(T1.power_id) FROM hero_power AS T1 INNER JOIN superhero AS T2 ON T1.hero_id = T2.id WHERE T2.superhero_name = 'Amazo'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 781,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.height_cm FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T2.colour = 'Amber'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 782,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id AND T1.hair_colour_id = T2.id WHERE T2.colour = 'Black'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 785,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Neutral'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 786,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(DISTINCT ha.\"hero_id\") FROM \"hero_attribute\" AS ha JOIN \"attribute\" AS a ON ha.\"attribute_id\" = a.\"id\" WHERE a.\"attribute_name\" = 'Strength' AND ha.\"attribute_value\" = (SELECT MAX(ha2.\"attribute_value\") FROM \"hero_attribute\" AS ha2 JOIN \"attribute\" AS a2 ON ha2.\"attribute_id\" = a2.\"id\" WHERE a2.\"attribute_name\" = 'Strength')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 788,
+   "db_id": "superhero",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T3.gender = 'Female' AND T2.publisher_name = 'Marvel Comics' THEN 1 ELSE NULL END) AS DOUBLE PRECISION) / NULLIF(COUNT(CASE WHEN T3.gender = 'Female' THEN 1 ELSE NULL END), 0) * 100 FROM superhero AS T1 LEFT JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 790,
+   "db_id": "superhero",
+   "gold_sql": "SELECT (SELECT weight_kg FROM superhero WHERE full_name LIKE 'Emil Blonsky') - (SELECT weight_kg FROM superhero WHERE full_name LIKE 'Charles Chandler') AS CALCULATE",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 791,
+   "db_id": "superhero",
+   "gold_sql": "SELECT AVG(height_cm) FROM superhero WHERE height_cm > 0",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 792,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Abomination'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 794,
+   "db_id": "superhero",
+   "gold_sql": "SELECT s.superhero_name FROM superhero AS s JOIN hero_attribute AS ha ON s.id = ha.hero_id JOIN attribute AS a ON ha.attribute_id = a.id WHERE a.attribute_name = 'Speed' AND ha.attribute_value = (SELECT MAX(ha2.attribute_value) FROM hero_attribute AS ha2 JOIN attribute AS a2 ON ha2.attribute_id = a2.id WHERE a2.attribute_name = 'Speed')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 796,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T3.attribute_name, T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T1.superhero_name = '3-D Man'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 797,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Brown'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 798,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.superhero_name IN ('Hawkman', 'Karate Kid', 'Speedy')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 800,
+   "db_id": "superhero",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T2.colour = 'Blue' THEN 1 ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.id), 0) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 801,
+   "db_id": "superhero",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T2.gender = 'Male' THEN T1.id ELSE NULL END) AS DOUBLE PRECISION) / NULLIF(COUNT(CASE WHEN T2.gender = 'Female' THEN T1.id ELSE NULL END), 0) FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 806,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Karen Beecher-Duncan'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 819,
+   "db_id": "superhero",
+   "gold_sql": "SELECT SUM(CASE WHEN T2.id = 7 THEN 1 ELSE 0 END) - SUM(CASE WHEN T2.id = 1 THEN 1 ELSE 0 END) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.weight_kg = 0 OR T1.weight_kg IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 822,
+   "db_id": "superhero",
+   "gold_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'Bad' AND T3.colour = 'Green'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 824,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Wind Control' ORDER BY T1.superhero_name NULLS FIRST",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 825,
+   "db_id": "superhero",
+   "gold_sql": "SELECT T4.gender FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN gender AS T4 ON T1.gender_id = T4.id WHERE T3.power_name = 'Phoenix Force'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 829,
+   "db_id": "superhero",
+   "gold_sql": "SELECT CASE WHEN marvel_cnt > dc_cnt THEN 'Marvel Comics' ELSE 'DC Comics' END AS publisher_with_more_superheroes, dc_cnt - marvel_cnt AS difference FROM (SELECT SUM(CASE WHEN p.\"publisher_name\" = 'Marvel Comics' THEN 1 END) AS marvel_cnt, SUM(CASE WHEN p.\"publisher_name\" = 'DC Comics' THEN 1 END) AS dc_cnt FROM \"superhero\" AS s JOIN \"publisher\" AS p ON s.\"publisher_id\" = p.\"id\") AS t",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 846,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.driverref FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverid = T1.driverid WHERE T1.raceid = 20 ORDER BY T1.q1 DESC NULLS LAST LIMIT 5",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 847,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.surname FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverid = T1.driverid WHERE T1.raceid = 19 ORDER BY T1.q2 ASC LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 850,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT DISTINCT T2.name FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitid = T1.circuitid WHERE T1.country = 'Germany'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 854,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT DISTINCT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitid = T1.circuitid WHERE T2.name = 'Australian Grand Prix'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 857,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT DISTINCT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitid = T1.circuitid WHERE T2.name = 'Abu Dhabi Grand Prix'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 859,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverid = T1.driverid WHERE T1.raceid = 354 AND T2.forename = 'Bruno' AND T2.surname = 'Senna'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 861,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.number FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverid = T1.driverid WHERE T1.raceid = 903 AND T1.q3 LIKE '1:54%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 862,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT COUNT(T3.driverid) FROM races AS T1 INNER JOIN results AS T2 ON T2.raceid = T1.raceid INNER JOIN drivers AS T3 ON T3.driverid = T2.driverid WHERE T1.year = 2007 AND T1.name = 'Bahrain Grand Prix' AND T2.time IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 865,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.forename, T1.surname FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverid = T1.driverid WHERE T2.raceid = 592 AND NOT T2.time IS NULL AND NOT T1.dob IS NULL ORDER BY T1.dob ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 866,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT DISTINCT T2.forename, T2.surname, T2.url FROM laptimes AS T1 INNER JOIN drivers AS T2 ON T2.driverid = T1.driverid WHERE T1.raceid = 161 AND T1.time LIKE '1:27%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 868,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT DISTINCT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitid = T1.circuitid WHERE T2.name = 'Malaysian Grand Prix'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 869,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.url FROM constructorresults AS T1 INNER JOIN constructors AS T2 ON T2.constructorid = T1.constructorid WHERE T1.raceid = 9 ORDER BY T1.points DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 872,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.code FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverid = T1.driverid WHERE T1.raceid = 45 AND T1.q3 LIKE '1:33%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 875,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.url FROM races AS T1 INNER JOIN seasons AS T2 ON T2.year = T1.year WHERE T1.raceid = 901",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 877,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.forename, T1.surname FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverid = T1.driverid WHERE T2.raceid = 872 AND NOT T2.time IS NULL ORDER BY T1.dob DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 879,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.nationality FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverid = T1.driverid ORDER BY CAST(T2.fastestlapspeed AS DOUBLE PRECISION) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 880,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT ((MAX(CASE WHEN r.\"raceid\" = 853 THEN CAST(r.\"fastestlapspeed\" AS DOUBLE PRECISION) END) - MAX(CASE WHEN r.\"raceid\" = 854 THEN CAST(r.\"fastestlapspeed\" AS DOUBLE PRECISION) END)) * 100.0) / NULLIF(MAX(CASE WHEN r.\"raceid\" = 854 THEN CAST(r.\"fastestlapspeed\" AS DOUBLE PRECISION) END), 0) AS percent_faster FROM \"drivers\" AS d JOIN \"results\" AS r ON d.\"driverid\" = r.\"driverid\" WHERE d.\"forename\" = 'Paul' AND d.\"surname\" = 'di Resta'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 881,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN NOT T2.time IS NULL THEN T2.driverid END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T2.driverid), 0) FROM races AS T1 INNER JOIN results AS T2 ON T2.raceid = T1.raceid WHERE T1.date = '1983-07-16'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 884,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT name FROM races WHERE TO_CHAR(CAST(date AS TIMESTAMP), 'YYYY') = (SELECT TO_CHAR(CAST(date AS TIMESTAMP), 'YYYY') FROM races ORDER BY date ASC NULLS FIRST LIMIT 1) AND TO_CHAR(CAST(date AS TIMESTAMP), 'MM') = (SELECT TO_CHAR(CAST(date AS TIMESTAMP), 'MM') FROM races ORDER BY date ASC NULLS FIRST LIMIT 1)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 894,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.milliseconds, T1.forename, T1.surname, T3.name FROM drivers AS T1 INNER JOIN laptimes AS T2 ON T1.driverid = T2.driverid INNER JOIN races AS T3 ON T2.raceid = T3.raceid ORDER BY T2.milliseconds ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 895,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT AVG(T2.milliseconds) FROM races AS T1 INNER JOIN laptimes AS T2 ON T2.raceid = T1.raceid INNER JOIN drivers AS T3 ON T3.driverid = T2.driverid WHERE T3.forename = 'Lewis' AND T3.surname = 'Hamilton' AND T1.year = 2009 AND T1.name = 'Malaysian Grand Prix'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 896,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T2.position <> 1 THEN T2.position END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T2.driverstandingsid), 0) FROM races AS T1 INNER JOIN driverstandings AS T2 ON T2.raceid = T1.raceid INNER JOIN drivers AS T3 ON T3.driverid = T2.driverid WHERE T3.surname = 'Hamilton' AND T1.year >= 2010",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 897,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.forename, T1.surname, T1.nationality, MAX(T2.points) FROM drivers AS T1 INNER JOIN driverstandings AS T2 ON T2.driverid = T1.driverid WHERE T2.wins >= 1 GROUP BY T1.forename, T1.surname, T1.nationality ORDER BY COUNT(T2.wins) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 901,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT DISTINCT T2.name, T1.name, T1.location FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitid = T1.circuitid WHERE T2.year = 2005 AND TO_CHAR(CAST(T2.date AS TIMESTAMP), 'MM') = '09'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 902,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.name FROM races AS T1 INNER JOIN driverstandings AS T2 ON T2.raceid = T1.raceid INNER JOIN drivers AS T3 ON T3.driverid = T2.driverid WHERE T3.forename = 'Alex' AND T3.surname = 'Yoong' AND T2.position < 20",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 904,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.name, T1.year FROM races AS T1 INNER JOIN laptimes AS T2 ON T2.raceid = T1.raceid INNER JOIN drivers AS T3 ON T3.driverid = T2.driverid WHERE T3.forename = 'Michael' AND T3.surname = 'Schumacher' ORDER BY T2.milliseconds ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 906,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.name, T2.points FROM races AS T1 INNER JOIN driverstandings AS T2 ON T2.raceid = T1.raceid INNER JOIN drivers AS T3 ON T3.driverid = T2.driverid WHERE T3.forename = 'Lewis' AND T3.surname = 'Hamilton' ORDER BY T1.year ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 909,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT CAST(COUNT(CASE WHEN T1.country = 'Germany' THEN T2.circuitid END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T2.circuitid), 0) FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitid = T1.circuitid WHERE T2.name = 'European Grand Prix'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 910,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT lat, lng FROM circuits WHERE name = 'Silverstone Circuit'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 912,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT circuitref FROM circuits WHERE name = 'Marina Bay Street Circuit'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 915,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT nationality FROM drivers WHERE NOT dob IS NULL ORDER BY dob ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 928,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT d.forename, d.surname, d.driverref FROM drivers AS d JOIN results AS r ON d.driverid = r.driverid JOIN races AS ra ON r.raceid = ra.raceid WHERE ra.name = 'Canadian Grand Prix' AND ra.year = 2007 AND r.position = 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 930,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT name FROM races WHERE raceid IN (SELECT raceid FROM results WHERE rank = 1 AND driverid = (SELECT driverid FROM drivers WHERE forename = 'Lewis' AND surname = 'Hamilton'))",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 931,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.fastestlapspeed FROM races AS T1 INNER JOIN results AS T2 ON T2.raceid = T1.raceid WHERE T1.name = 'Spanish Grand Prix' AND T1.year = 2009 AND NOT T2.fastestlapspeed IS NULL ORDER BY T2.fastestlapspeed DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 933,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.positionorder FROM races AS T1 INNER JOIN results AS T2 ON T2.raceid = T1.raceid INNER JOIN drivers AS T3 ON T3.driverid = T2.driverid WHERE T3.forename = 'Lewis' AND T3.surname = 'Hamilton' AND T1.name = 'Chinese Grand Prix' AND T1.year = 2008",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 937,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT r.time FROM results AS r JOIN races AS ra ON r.raceid = ra.raceid WHERE ra.year = 2008 AND ra.name = 'Chinese Grand Prix' AND r.position = 2",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 940,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT COUNT(*) FROM (SELECT T1.driverid FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid WHERE T2.name = 'Chinese Grand Prix' AND T2.year = 2008 AND NOT T1.time IS NULL GROUP BY T1.driverid HAVING COUNT(T2.raceid) > 0)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 944,
+   "db_id": "formula_1",
+   "gold_sql": "WITH time_in_seconds AS (SELECT T1.positionorder, T1.milliseconds FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid WHERE T2.name = 'Australian Grand Prix' AND NOT T1.time IS NULL AND T2.year = 1988), champion_time AS (SELECT milliseconds FROM time_in_seconds WHERE positionorder = 1), last_driver_incremental AS (SELECT milliseconds FROM time_in_seconds WHERE positionorder = (SELECT MAX(positionorder) FROM time_in_seconds)) SELECT CAST((SELECT milliseconds FROM last_driver_incremental) - (SELECT milliseconds FROM champion_time) AS DOUBLE PRECISION) * 100 / NULLIF((SELECT milliseconds FROM last_driver_incremental), 0)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 945,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT COUNT(circuitid) FROM circuits WHERE location = 'Adelaide' AND country = 'Australia'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 948,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT MAX(T1.points) FROM constructorstandings AS T1 INNER JOIN constructors AS T2 ON T1.constructorid = T2.constructorid WHERE T2.nationality = 'British'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 950,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.name FROM constructorstandings AS T1 INNER JOIN constructors AS T2 ON T1.constructorid = T2.constructorid WHERE T1.points = 0 AND T1.raceid = 291",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 951,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.constructorid) FROM constructorresults AS T1 INNER JOIN constructors AS T2 ON T1.constructorid = T2.constructorid WHERE T1.points = 0 AND T2.nationality = 'Japanese' GROUP BY T1.constructorid HAVING COUNT(raceid) = 2",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 954,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN NOT T1.time IS NULL THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T1.raceid), 0) FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid INNER JOIN drivers AS T3 ON T1.driverid = T3.driverid WHERE T3.nationality = 'Japanese' AND T2.year BETWEEN 2007 AND 2009",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 959,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.fastestlap FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid WHERE T2.year = 2009 AND T1.time LIKE '_:%:__.___'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 962,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN TO_CHAR(CAST(T3.dob AS TIMESTAMP), 'YYYY') < '1985' AND T1.laps > 50 THEN T1.driverid ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T1.driverid), 0) FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid INNER JOIN drivers AS T3 ON T1.driverid = T3.driverid WHERE T2.year BETWEEN 2000 AND 2005",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 964,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT code FROM drivers WHERE nationality = 'American'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 967,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT COUNT(*) FROM (SELECT T1.nationality FROM drivers AS T1 ORDER BY (CAST(EXTRACT(EPOCH FROM CAST(T1.dob AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) DESC NULLS LAST LIMIT 3) AS T3 WHERE T3.nationality = 'Dutch'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 971,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT driverref FROM drivers WHERE nationality = 'German' ORDER BY (CAST(EXTRACT(EPOCH FROM CAST(dob AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 972,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT DISTINCT T2.driverid, T2.code FROM results AS T1 INNER JOIN drivers AS T2 ON T1.driverid = T2.driverid WHERE TO_CHAR(CAST(T2.dob AS TIMESTAMP), 'YYYY') = '1971' AND NOT T1.fastestlaptime IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 977,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT SUM(CASE WHEN NOT time IS NULL THEN 1 ELSE 0 END) FROM results WHERE statusid = 2 AND raceid < 100 AND raceid > 50",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 978,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT DISTINCT location, lat, lng FROM circuits WHERE country = 'Austria'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 981,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T3.year, T3.name, T3.date, T3.time FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T1.driverid = T2.driverid INNER JOIN races AS T3 ON T1.raceid = T3.raceid WHERE T1.driverid = (SELECT driverid FROM drivers ORDER BY dob DESC NULLS LAST LIMIT 1) ORDER BY T3.date ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 989,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.time FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid WHERE T2.name = 'Canadian Grand Prix' AND T2.year = 2008 AND T1.time LIKE '_:%:__.___'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 990,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T3.constructorref, T3.url FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid INNER JOIN constructors AS T3 ON T1.constructorid = T3.constructorid WHERE T2.name = 'Singapore Grand Prix' AND T2.year = 2009 AND T1.time LIKE '_:%:__.___'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1001,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T2.forename, T2.surname FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T1.driverid = T2.driverid INNER JOIN races AS T3 ON T1.raceid = T3.raceid WHERE NOT q3 IS NULL AND T3.year = 2008 AND T3.circuitid IN (SELECT circuitid FROM circuits WHERE name = 'Marina Bay Street Circuit') ORDER BY CAST(SUBSTRING(q3 FROM 1 FOR POSITION(':' IN q3) - 1) AS INT) * 60 + CAST(SUBSTRING(q3 FROM POSITION(':' IN q3) + 1 FOR POSITION('.' IN q3) - POSITION(':' IN q3) - 1) AS DOUBLE PRECISION) + CAST(SUBSTRING(q3 FROM POSITION('.' IN q3) + 1) AS DOUBLE PRECISION) / NULLIF(1000, 0) ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1002,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT T1.forename, T1.surname, T1.nationality, T3.name FROM drivers AS T1 INNER JOIN driverstandings AS T2 ON T1.driverid = T2.driverid INNER JOIN races AS T3 ON T2.raceid = T3.raceid ORDER BY (CAST(EXTRACT(EPOCH FROM CAST(T1.dob AS TIMESTAMP)) AS DOUBLE PRECISION) / 86400 + 2440587.5) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 1003,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT COUNT(T1.driverid) FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid INNER JOIN status AS T3 ON T1.statusid = T3.statusid WHERE T3.statusid = 3 AND T2.name = 'Canadian Grand Prix' GROUP BY T1.driverid ORDER BY COUNT(T1.driverid) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1011,
+   "db_id": "formula_1",
+   "gold_sql": "SELECT d.forename, d.surname FROM drivers AS d INNER JOIN (SELECT driverid, MIN(milliseconds) AS min_ms FROM laptimes WHERE NOT milliseconds IS NULL GROUP BY driverid) AS lt ON d.driverid = lt.driverid ORDER BY lt.min_ms ASC NULLS FIRST LIMIT 20",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1014,
+   "db_id": "formula_1",
+   "gold_sql": "WITH fastest_lap_times AS (SELECT T1.raceid, T1.fastestlaptime, (CAST(SUBSTRING(T1.fastestlaptime FROM 1 FOR POSITION(':' IN T1.fastestlaptime) - 1) AS DOUBLE PRECISION) * 60) + (CAST(SUBSTRING(T1.fastestlaptime FROM POSITION(':' IN T1.fastestlaptime) + 1 FOR POSITION('.' IN T1.fastestlaptime) - POSITION(':' IN T1.fastestlaptime) - 1) AS DOUBLE PRECISION)) + (CAST(SUBSTRING(T1.fastestlaptime FROM POSITION('.' IN T1.fastestlaptime) + 1) AS DOUBLE PRECISION) / NULLIF(1000, 0)) AS time_in_seconds FROM results AS T1 WHERE NOT T1.fastestlaptime IS NULL) SELECT T1.fastestlaptime AS lap_record FROM results AS T1 INNER JOIN races AS T2 ON T1.raceid = T2.raceid INNER JOIN circuits AS T3 ON T2.circuitid = T3.circuitid INNER JOIN (SELECT MIN(fastest_lap_times.time_in_seconds) AS min_time_in_seconds FROM fastest_lap_times INNER JOIN races AS T2 ON fastest_lap_times.raceid = T2.raceid INNER JOIN circuits AS T3 ON T2.circuitid = T3.circuitid WHERE T3.country = 'Italy') AS T4 ON (CAST(SUBSTRING(T1.fastestlaptime FROM 1 FOR POSITION(':' IN T1.fastestlaptime) - 1) AS DOUBLE PRECISION) * 60) + (CAST(SUBSTRING(T1.fastestlaptime FROM POSITION(':' IN T1.fastestlaptime) + 1 FOR POSITION('.' IN T1.fastestlaptime) - POSITION(':' IN T1.fastestlaptime) - 1) AS DOUBLE PRECISION)) + (CAST(SUBSTRING(T1.fastestlaptime FROM POSITION('.' IN T1.fastestlaptime) + 1) AS DOUBLE PRECISION) / NULLIF(1000, 0)) = T4.min_time_in_seconds LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1025,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.name FROM match AS t1 INNER JOIN league AS t2 ON t1.league_id = t2.id WHERE t1.season = '2015/2016' GROUP BY t2.name ORDER BY SUM(t1.home_team_goal + t1.away_team_goal) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1028,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT t.team_long_name FROM team AS t JOIN match AS m ON t.team_api_id = m.away_team_api_id JOIN league AS l ON m.league_id = l.id WHERE l.name = 'Scotland Premier League' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY t.team_api_id, t.team_long_name HAVING COUNT(*) = (SELECT MAX(win_count) FROM (SELECT COUNT(*) AS win_count FROM match AS m2 JOIN league AS l2 ON m2.league_id = l2.id WHERE l2.name = 'Scotland Premier League' AND m2.season = '2009/2010' AND m2.away_team_goal > m2.home_team_goal GROUP BY m2.away_team_api_id))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1029,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t1.buildupplayspeed FROM team_attributes AS t1 INNER JOIN team AS t2 ON t1.team_api_id = t2.team_api_id ORDER BY t1.buildupplayspeed DESC NULLS LAST LIMIT 4",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1030,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.name FROM match AS t1 INNER JOIN league AS t2 ON t1.league_id = t2.id WHERE t1.season = '2015/2016' AND t1.home_team_goal = t1.away_team_goal GROUP BY t2.name ORDER BY COUNT(t1.id) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1032,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT l.name, COUNT(m.id) AS match_count FROM league AS l JOIN match AS m ON l.id = m.league_id GROUP BY l.id, l.name HAVING COUNT(m.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(id) AS match_count FROM match GROUP BY league_id))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1035,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT team_fifa_api_id FROM team_attributes WHERE buildupplayspeed > 50 AND buildupplayspeed < 60",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1036,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT t4.team_long_name FROM team_attributes AS t3 INNER JOIN team AS t4 ON t3.team_api_id = t4.team_api_id WHERE SUBSTRING(t3.\"date\" FROM 1 FOR 4) = '2012' AND t3.buildupplaypassing > (SELECT CAST(SUM(t2.buildupplaypassing) AS DOUBLE PRECISION) / NULLIF(COUNT(t1.id), 0) FROM team AS t1 INNER JOIN team_attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE TO_CHAR(CAST(t2.\"date\" AS TIMESTAMP), 'YYYY') = '2012')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1037,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN t2.preferred_foot = 'left' THEN t1.id ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT t1.id), 0) AS percent FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTRING(t1.birthday FROM 1 FOR 4) BETWEEN '1987' AND '1992'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1039,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT AVG(pa.\"long_shots\") AS avg_long_shots FROM \"player\" AS p JOIN \"player_attributes\" AS pa ON p.\"player_api_id\" = pa.\"player_api_id\" WHERE p.\"player_name\" = 'Ahmed Samir Farag'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1040,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT p.player_name FROM player AS p JOIN player_attributes AS pa ON p.player_api_id = pa.player_api_id WHERE p.height > 180 GROUP BY p.player_api_id, p.player_name ORDER BY AVG(pa.heading_accuracy) DESC NULLS LAST LIMIT 10",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1042,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t1.name FROM league AS t1 INNER JOIN match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2009/2010' GROUP BY t1.name HAVING (CAST(SUM(t2.home_team_goal) AS DOUBLE PRECISION) / NULLIF(COUNT(DISTINCT t2.id), 0)) - (CAST(SUM(t2.away_team_goal) AS DOUBLE PRECISION) / NULLIF(COUNT(DISTINCT t2.id), 0)) > 0",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1044,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT player_name FROM player WHERE SUBSTRING(birthday FROM 1 FOR 7) = '1970-10'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1048,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.overall_rating FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Gabriel Tamas' AND TO_CHAR(CAST(t2.date AS TIMESTAMP), 'YYYY') = '2011'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1057,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT CAST(SUM(t2.home_team_goal) AS DOUBLE PRECISION) / NULLIF(COUNT(t2.id), 0) FROM country AS t1 INNER JOIN match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Poland' AND t2.season = '2010/2011'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1058,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT A FROM (SELECT AVG(finishing) AS result, 'highest' AS A FROM player AS T1 INNER JOIN player_attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.height = (SELECT MAX(height) FROM player) UNION SELECT AVG(finishing) AS result, 'shortest' AS A FROM player AS T1 INNER JOIN player_attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.height = (SELECT MIN(height) FROM player)) AS tmp ORDER BY result DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1068,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT AVG(t2.overall_rating) AS avg_rating FROM \"player\" AS t1 JOIN \"player_attributes\" AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 170 AND TO_CHAR(CAST(t2.\"date\" AS TIMESTAMP), 'YYYY') BETWEEN '2010' AND '2015'",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 1076,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN t1.player_name = 'Abdou Diallo' THEN t2.ball_control ELSE 0 END) AS DOUBLE PRECISION) / NULLIF(COUNT(CASE WHEN t1.player_name = 'Abdou Diallo' THEN t2.id ELSE NULL END), 0) - CAST(SUM(CASE WHEN t1.player_name = 'Aaron Appindangoye' THEN t2.ball_control ELSE 0 END) AS DOUBLE PRECISION) / NULLIF(COUNT(CASE WHEN t1.player_name = 'Aaron Appindangoye' THEN t2.id ELSE NULL END), 0) FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1078,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT player_name FROM player WHERE player_name IN ('Aaron Lennon', 'Abdelaziz Barrada') ORDER BY birthday ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1079,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT player_name FROM player ORDER BY height DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1080,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT COUNT(DISTINCT player_api_id) FROM player_attributes WHERE preferred_foot = 'left' AND attacking_work_rate = 'low'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1084,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT COUNT(DISTINCT t1.player_name) FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE TO_CHAR(CAST(t1.birthday AS TIMESTAMP), 'YYYY') < '1986' AND t2.defensive_work_rate = 'high'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1088,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT t1.player_name FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling > 70",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1091,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT COUNT(t2.id) FROM league AS t1 INNER JOIN match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND SUBSTRING(t2.\"date\" FROM 1 FOR 7) = '2009-04'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1092,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t1.name FROM league AS t1 JOIN match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2008/2009' GROUP BY t1.name HAVING COUNT(t2.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(t2.id) AS match_count FROM match AS t2 WHERE t2.season = '2008/2009' GROUP BY t2.league_id))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1094,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT (SUM(CASE WHEN t1.player_name = 'Ariel Borysiuk' THEN t2.overall_rating ELSE 0 END) * 1.0 - SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END)) * 100 / NULLIF(SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END), 0) FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1096,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT CAST(SUM(t2.overall_rating) AS DOUBLE PRECISION) / NULLIF(COUNT(t2.id), 0) FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Pietro Marino'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1098,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.chancecreationpassing, t2.chancecreationpassingclass FROM team AS t1 INNER JOIN team_attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Ajax' ORDER BY t2.chancecreationpassing DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1102,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t1.player_name FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTRING(t2.\"date\" FROM 1 FOR 10) = '2016-06-23' AND t2.overall_rating = 77 ORDER BY t1.birthday ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1103,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.overall_rating FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTRING(t2.\"date\" FROM 1 FOR 10) = '2016-02-04' AND t1.player_name = 'Aaron Mooy'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1105,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.attacking_work_rate FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.\"date\" LIKE '2015-05-01%' AND t1.player_name = 'Francesco Migliore'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1107,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.\"date\" FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Kevin Constant' ORDER BY t2.crossing DESC NULLS LAST, t2.\"date\" ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1110,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.buildupplaypassingclass FROM team AS t1 INNER JOIN team_attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'FC Lorient' AND t2.\"date\" LIKE '2010-02-22%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1113,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.defenceaggressionclass FROM team AS t1 INNER JOIN team_attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Hannover 96' AND t2.\"date\" LIKE '2015-09-10%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1114,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT CAST(SUM(t2.overall_rating) AS DOUBLE PRECISION) / NULLIF(COUNT(t2.id), 0) FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTRING(t2.\"date\" FROM 1 FOR 10) BETWEEN '2007-02-22' AND '2016-04-21'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1115,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT (SUM(CASE WHEN t1.player_name = 'Landon Donovan' THEN t2.overall_rating ELSE 0 END) * 1.0 - SUM(CASE WHEN t1.player_name = 'Jordan Bowery' THEN t2.overall_rating ELSE 0 END)) * 100 / NULLIF(SUM(CASE WHEN t1.player_name = 'Jordan Bowery' THEN t2.overall_rating ELSE 0 END), 0) AS LvsJ_percent FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE SUBSTRING(t2.date FROM 1 FOR 10) = '2013-07-12'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1116,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC NULLS LAST) AS rank FROM player) WHERE rank = 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1122,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT t1.player_name FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM player_attributes)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1124,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT t1.player_name FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.attacking_work_rate = 'high'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1130,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT t1.team_short_name FROM team AS t1 INNER JOIN team_attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.chancecreationpassingclass = 'Safe'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1133,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT COUNT(id) FROM player WHERE TO_CHAR(CAST(birthday AS TIMESTAMP), 'YYYY') > '1990' AND player_name LIKE 'Aaron%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1134,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT SUM(CASE WHEN t1.id = 6 THEN t1.jumping ELSE 0 END) - SUM(CASE WHEN t1.id = 23 THEN t1.jumping ELSE 0 END) FROM player_attributes AS t1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1135,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT id FROM player_attributes WHERE preferred_foot = 'right' ORDER BY potential ASC NULLS FIRST LIMIT 4",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1136,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT COUNT(DISTINCT t1.player_api_id) FROM player_attributes AS t1 WHERE t1.preferred_foot = 'left' AND t1.crossing = (SELECT MAX(crossing) FROM player_attributes)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1139,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.home_team_goal, t2.away_team_goal FROM league AS t1 INNER JOIN match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND t2.\"date\" LIKE '2008-09-24%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1141,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT t1.buildupplayspeedclass FROM team_attributes AS t1 INNER JOIN team AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.team_long_name = 'KSV Cercle Brugge'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1144,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT finishing, curve FROM player_attributes WHERE player_api_id IN (SELECT player_api_id FROM player WHERE weight = (SELECT MAX(weight) FROM player))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1145,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t1.name FROM league AS t1 INNER JOIN match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2015/2016' GROUP BY t1.name ORDER BY COUNT(t2.id) DESC NULLS LAST LIMIT 4",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1146,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT t2.team_long_name FROM match AS t1 INNER JOIN team AS t2 ON t1.away_team_api_id = t2.team_api_id ORDER BY t1.away_team_goal DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1147,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT DISTINCT t1.player_name FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM player_attributes)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1148,
+   "db_id": "european_football_2",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN t2.overall_rating > 70 AND t1.height < 180 THEN t1.id END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT t1.id), 0) AS percent FROM player AS t1 INNER JOIN player_attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height < 180",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1149,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "WITH male_counts AS (SELECT SUM(CASE WHEN p.sex = 'M' AND p.admission = '+' THEN 1 ELSE 0 END) AS in_count, SUM(CASE WHEN p.sex = 'M' AND p.admission = '-' THEN 1 ELSE 0 END) AS out_count FROM patient AS p) SELECT CASE WHEN in_count > out_count THEN 'in-patient' ELSE 'outpatient' END, CAST(in_count AS DOUBLE PRECISION) * 100 / NULLIF(out_count, 0) AS percentage FROM male_counts",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1150,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN TO_CHAR(CAST(birthday AS TIMESTAMP), 'YYYY') > '1930' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(*), 0) FROM patient WHERE sex = 'F'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1152,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT SUM(CASE WHEN admission = '+' THEN 1.0 ELSE 0 END) / NULLIF(SUM(CASE WHEN admission = '-' THEN 1 ELSE 0 END), 0) FROM patient WHERE diagnosis = 'SLE'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1153,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT T1.diagnosis, T2.date FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T1.id = 30609",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1155,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT DISTINCT T1.id, T1.sex, T1.birthday FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T2.ldh > 500",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1157,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT DISTINCT T1.id, T1.sex, T1.diagnosis FROM patient AS T1 INNER JOIN examination AS T2 ON T1.id = T2.id WHERE T2.thrombosis = 2",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1162,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(*) FROM patient WHERE TO_CHAR(CAST(description AS TIMESTAMP), 'YYYY') = '1997' AND sex = 'F' AND admission = '-'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1164,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM \"patient\" AS T1 JOIN \"examination\" AS T2 ON T1.id = T2.id WHERE T1.\"sex\" = 'F' AND TO_CHAR(CAST(T2.\"Examination Date\" AS TIMESTAMP), 'YYYY') = '1997' AND T2.\"thrombosis\" = 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1166,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT DISTINCT e.symptoms, p.diagnosis FROM patient AS p INNER JOIN examination AS e ON p.id = e.id WHERE p.birthday = (SELECT MAX(p2.birthday) FROM patient AS p2 INNER JOIN examination AS e2 ON p2.id = e2.id) AND NOT e.symptoms IS NULL UNION SELECT NULL AS Symptoms, p.diagnosis FROM patient AS p WHERE p.id = (SELECT p2.id FROM patient AS p2 INNER JOIN examination AS e2 ON p2.id = e2.id WHERE p2.birthday = (SELECT MAX(p3.birthday) FROM patient AS p3 INNER JOIN examination AS e3 ON p3.id = e3.id)) AND NOT EXISTS(SELECT 1 FROM examination AS e WHERE e.id = p.id AND NOT e.symptoms IS NULL)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1169,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.ua <= 8.0 AND T1.sex = 'M' THEN T1.id ELSE NULL END) AS DOUBLE PRECISION) / NULLIF(COUNT(DISTINCT CASE WHEN T2.ua <= 6.5 AND T1.sex = 'F' THEN T1.id ELSE NULL END), 0) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1179,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT \"aCL IgM\" FROM examination WHERE id IN (SELECT id FROM patient WHERE diagnosis = 'SLE' AND description = '1994-02-19') AND \"Examination Date\" = '1993-11-12'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1185,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT CAST((SUM(CASE WHEN CAST(T2.date AS TEXT) LIKE '1981-11-%' THEN T2.\"T-CHO\" ELSE 0 END) - SUM(CASE WHEN CAST(T2.date AS TEXT) LIKE '1981-12-%' THEN T2.\"T-CHO\" ELSE 0 END)) AS DOUBLE PRECISION) / NULLIF(SUM(CASE WHEN CAST(T2.date AS TEXT) LIKE '1981-11-%' THEN T2.\"T-CHO\" ELSE 0 END), 0) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T1.birthday = '1959-02-18'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1187,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT DISTINCT id FROM laboratory WHERE date BETWEEN '1987-07-06' AND '1996-01-31' AND gpt > 30 AND alb < 4",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1189,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(*) FROM examination WHERE thrombosis = 2 AND \"ANA Pattern\" = 'S' AND \"aCL IgM\" > (SELECT AVG(\"aCL IgM\") * 1.2 FROM examination WHERE thrombosis = 2 AND \"ANA Pattern\" = 'S')",
+   "dev_copy_differs": true
+  },
+  {
+   "question_id": 1192,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT DISTINCT T1.id FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T1.admission = '-' AND T2.\"T-BIL\" < 2.0 AND CAST(T2.date AS TEXT) LIKE '1991-10-%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1198,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(id) FROM patient WHERE sex = 'F' AND diagnosis = 'APS'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1201,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN sex = 'F' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(id), 0) FROM patient WHERE diagnosis = 'RA' AND TO_CHAR(CAST(birthday AS TIMESTAMP), 'YYYY') = '1980'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1205,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT CASE WHEN (T1.sex = 'F' AND T2.ua > 6.5) OR (T1.sex = 'M' AND T2.ua > 8.0) THEN 'true' ELSE 'false' END FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T1.id = 57266",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1208,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT DISTINCT T1.id FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T1.sex = 'M' AND T2.gpt >= 60",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1220,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT DISTINCT T1.id, T1.sex, T1.birthday FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T2.un = 29",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1231,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE TO_CHAR(CAST(T1.birthday AS TIMESTAMP), 'YYYY') BETWEEN '1936' AND '1956' AND T1.sex = 'M' AND T2.cpk >= 250",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1238,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT T1.id, T1.sex FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T1.diagnosis = 'SLE' AND T2.hgb > 10 AND T2.hgb < 17 ORDER BY T1.birthday ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1241,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT (SELECT COUNT(DISTINCT id) FROM laboratory WHERE plt < 100) AS low_count, (SELECT COUNT(DISTINCT id) FROM laboratory WHERE plt > 400) AS high_count",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1247,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE (T2.fg <= 150 OR T2.fg >= 450) AND T2.wbc > 3.5 AND T2.wbc < 9.0 AND T1.sex = 'M'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1251,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T2.igg >= 2000",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1252,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id INNER JOIN examination AS T3 ON T3.id = T2.id WHERE T2.igg BETWEEN 900 AND 2000 AND NOT T3.symptoms IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1254,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T2.iga BETWEEN 80 AND 500 AND TO_CHAR(CAST(T1.\"First Date\" AS TIMESTAMP), 'YYYY') >= '1990'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1255,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT diagnosis FROM (SELECT DISTINCT T1.id, T1.diagnosis FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T2.igm <= 40 OR T2.igm >= 400) GROUP BY diagnosis ORDER BY COUNT(*) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1256,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE (T2.crp = '+') AND T1.description IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1265,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE (T2.rnp = 'negative' OR T2.rnp = '0') AND T1.admission = '+'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1267,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "WITH normal_sm AS (SELECT DISTINCT \"id\" FROM \"laboratory\" WHERE \"sm\" IN ('negative', '0')), no_thrombosis AS (SELECT n.\"id\" FROM normal_sm AS n JOIN \"examination\" AS e ON e.\"id\" = n.\"id\" GROUP BY n.\"id\" HAVING MAX(COALESCE(e.\"thrombosis\", 0)) = 0) SELECT COUNT(*) FROM no_thrombosis",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1270,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id INNER JOIN examination AS T3 ON T3.id = T2.id WHERE (T2.sc170 = 'negative' OR T2.sc170 = '0') AND T1.sex = 'F' AND T3.symptoms IS NULL",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1275,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T2.centromea IN ('negative', '0') AND T2.ssb IN ('negative', '0') AND T1.sex = 'M'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1281,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT T1.birthday FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id WHERE T2.got >= 60 ORDER BY T1.birthday DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1302,
+   "db_id": "thrombosis_prediction",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.id) FROM patient AS T1 INNER JOIN laboratory AS T2 ON T1.id = T2.id INNER JOIN examination AS T3 ON T1.id = T3.id WHERE T2.cpk < 250 AND (T3.kct = '+' OR T3.rvvt = '+' OR T3.lac = '+')",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1312,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.first_name = 'Angela' AND T1.last_name = 'Sanders'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1317,
+   "db_id": "student_club",
+   "gold_sql": "SELECT COUNT(T1.event_id) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event INNER JOIN member AS T3 ON T2.link_to_member = T3.member_id WHERE T1.event_name = 'Women''s Soccer' AND T3.t_shirt_size = 'Medium'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1322,
+   "db_id": "student_club",
+   "gold_sql": "SELECT COUNT(*) FROM (SELECT T1.event_name FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event WHERE T1.type = 'Meeting' GROUP BY T1.event_id HAVING COUNT(T2.link_to_event) > 10)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1323,
+   "db_id": "student_club",
+   "gold_sql": "SELECT DISTINCT E.\"event_name\" FROM \"event\" AS E JOIN \"attendance\" AS A ON E.\"event_id\" = A.\"link_to_event\" WHERE E.\"type\" <> 'Fundraiser' GROUP BY E.\"event_id\" HAVING COUNT(*) > 20",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1331,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.amount FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T1.position = 'Vice President'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1334,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T1.first_name, T1.last_name FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T2.state = 'Illinois'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1338,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T3.approved FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T1.event_name = 'October Meeting' AND T1.event_date LIKE '2019-10-08%'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1340,
+   "db_id": "student_club",
+   "gold_sql": "SELECT SUM(CASE WHEN SUBSTRING(T1.event_date FROM 1 FOR 4) = '2019' THEN T2.spent ELSE 0 END) - SUM(CASE WHEN SUBSTRING(T1.event_date FROM 1 FOR 4) = '2020' THEN T2.spent ELSE 0 END) AS num FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1344,
+   "db_id": "student_club",
+   "gold_sql": "SELECT notes FROM income WHERE source = 'Fundraising' AND date_received = '2019-09-14'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1346,
+   "db_id": "student_club",
+   "gold_sql": "SELECT phone FROM member WHERE first_name = 'Carlo' AND last_name = 'Jacobs'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1350,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T1.event_status FROM budget AS T1 INNER JOIN expense AS T2 ON T1.budget_id = T2.link_to_budget WHERE T2.expense_description = 'Post Cards, Posters' AND T2.expense_date = '2019-08-20'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1351,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.first_name = 'Brent' AND T1.last_name = 'Thomason'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1352,
+   "db_id": "student_club",
+   "gold_sql": "SELECT COUNT(T1.member_id) FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.major_name = 'Business' AND T1.t_shirt_size = 'Medium'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1356,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position = 'President'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1357,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.date_received FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T1.first_name = 'Connor' AND T1.last_name = 'Hilton' AND T2.source = 'Dues'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1359,
+   "db_id": "student_club",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN T2.event_name = 'Yearly Kickoff' THEN T1.amount ELSE 0 END) AS DOUBLE PRECISION) / NULLIF(SUM(CASE WHEN T2.event_name = 'October Meeting' THEN T1.amount ELSE 0 END), 0) FROM budget AS T1 INNER JOIN event AS T2 ON T1.link_to_event = T2.event_id WHERE T1.category = 'Advertisement' AND T2.type = 'Meeting'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1361,
+   "db_id": "student_club",
+   "gold_sql": "SELECT SUM(cost) FROM expense WHERE expense_description = 'Pizza'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1362,
+   "db_id": "student_club",
+   "gold_sql": "SELECT COUNT(DISTINCT city) FROM zip_code WHERE county = 'Orange County' AND state = 'Virginia'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1368,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.phone = '809-555-3360'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1371,
+   "db_id": "student_club",
+   "gold_sql": "SELECT COUNT(T2.link_to_member) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'Women''s Soccer'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1375,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T1.first_name, T1.last_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.department = 'School of Applied Sciences, Technology and Education'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1376,
+   "db_id": "student_club",
+   "gold_sql": "SELECT e.event_name FROM event AS e JOIN budget AS b ON e.event_id = b.link_to_event WHERE e.status = 'Closed' GROUP BY e.event_id, e.event_name HAVING SUM(b.amount) > 0 AND SUM(b.spent) / NULLIF(SUM(b.amount), 0) = (SELECT MAX(ratio) FROM (SELECT SUM(b2.spent) * 1.0 / NULLIF(SUM(b2.amount), 0) AS ratio FROM budget AS b2 JOIN event AS e2 ON b2.link_to_event = e2.event_id WHERE e2.status = 'Closed' GROUP BY e2.event_id HAVING SUM(b2.amount) > 0))",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1378,
+   "db_id": "student_club",
+   "gold_sql": "SELECT MAX(spent) FROM budget",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1387,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T4.first_name, T4.last_name FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget INNER JOIN member AS T4 ON T3.link_to_member = T4.member_id WHERE T1.event_name = 'Yearly Kickoff' AND T4.position = 'Treasurer'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1389,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget ORDER BY T3.cost NULLS FIRST, T1.event_name NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1392,
+   "db_id": "student_club",
+   "gold_sql": "SELECT source FROM income WHERE date_received BETWEEN '2019-09-01' AND '2019-09-30' ORDER BY source DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1394,
+   "db_id": "student_club",
+   "gold_sql": "SELECT COUNT(T2.member_id) FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T1.major_name = 'Physics Teaching'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1398,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.event_name FROM budget AS T1 INNER JOIN event AS T2 ON T1.link_to_event = T2.event_id WHERE T1.category = 'Advertisement' ORDER BY T1.spent DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1399,
+   "db_id": "student_club",
+   "gold_sql": "SELECT CASE WHEN COUNT(*) > 0 THEN 'YES' ELSE 'NO' END FROM member AS T1 INNER JOIN attendance AS T2 ON T1.member_id = T2.link_to_member INNER JOIN event AS T3 ON T2.link_to_event = T3.event_id WHERE T1.first_name = 'Maya' AND T1.last_name = 'Mclean' AND T3.event_name = 'Women''s Soccer'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1401,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T3.cost FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T1.event_name = 'September Speaker' AND T3.expense_description = 'Posters'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1403,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.event_name FROM budget AS T1 INNER JOIN event AS T2 ON T2.event_id = T1.link_to_event WHERE T1.event_status = 'Closed' AND T1.remaining < 0 ORDER BY T1.remaining NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1404,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.\"category\", SUM(T3.\"cost\") AS total_approved_value FROM \"event\" AS T1 JOIN \"budget\" AS T2 ON T1.\"event_id\" = T2.\"link_to_event\" JOIN \"expense\" AS T3 ON T2.\"budget_id\" = T3.\"link_to_budget\" WHERE T1.\"event_name\" = 'October Meeting' AND T3.\"approved\" = 'true' GROUP BY T2.\"category\"",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1405,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.category, SUM(T2.amount) FROM event AS T1 JOIN budget AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'April Speaker' GROUP BY T2.category ORDER BY SUM(T2.amount) ASC NULLS FIRST",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1409,
+   "db_id": "student_club",
+   "gold_sql": "SELECT SUM(cost) FROM expense WHERE expense_date = '2019-08-20'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1411,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.expense_description FROM member AS T1 INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member WHERE T1.first_name = 'Sacha' AND T1.last_name = 'Harrison'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1422,
+   "db_id": "student_club",
+   "gold_sql": "SELECT \"type\" FROM \"event\" WHERE \"location\" = 'MU 215'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1426,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.last_name, T1.department, T1.college FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.position = 'Member' AND T1.major_name = 'Environmental Engineering'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1427,
+   "db_id": "student_club",
+   "gold_sql": "SELECT DISTINCT T2.category FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event WHERE T1.location = 'MU 215' AND T2.spent = 0 AND T1.type = 'Guest Speaker'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1432,
+   "db_id": "student_club",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN T2.amount = 50 THEN 1.0 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(T2.income_id), 0) FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T1.position = 'Member' AND T1.t_shirt_size = 'Medium'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1435,
+   "db_id": "student_club",
+   "gold_sql": "SELECT DISTINCT event_name FROM event WHERE type = 'Game' AND DATE(SUBSTRING(event_date FROM 1 FOR 10)) BETWEEN '2019-03-15' AND '2020-03-20' AND status = 'Closed'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1457,
+   "db_id": "student_club",
+   "gold_sql": "SELECT DISTINCT T3.first_name, T3.last_name, T3.phone FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T3.member_id = T1.link_to_member WHERE T1.cost > (SELECT AVG(T1.cost) FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T3.member_id = T1.link_to_member)",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1460,
+   "db_id": "student_club",
+   "gold_sql": "SELECT T2.first_name, T2.last_name, T1.cost FROM expense AS T1 INNER JOIN member AS T2 ON T1.link_to_member = T2.member_id WHERE T1.expense_description = 'Water, Veggie tray, supplies'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1464,
+   "db_id": "student_club",
+   "gold_sql": "SELECT M.\"first_name\", M.\"last_name\", I.\"amount\" FROM \"income\" AS I JOIN \"member\" AS M ON M.\"member_id\" = I.\"link_to_member\" WHERE I.\"date_received\" = '2019-09-09'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1471,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN currency = 'EUR' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) / NULLIF(SUM(CASE WHEN currency = 'CZK' THEN 1 ELSE 0 END), 0) AS ratio FROM customers",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1472,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT T1.customerid FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.customerid = T2.customerid WHERE T1.segment = 'LAM' AND SUBSTRING(T2.date FROM 1 FOR 4) = '2012' GROUP BY T1.customerid ORDER BY SUM(T2.consumption) ASC NULLS FIRST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1479,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT SUBSTRING(T2.date FROM 1 FOR 4) FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.customerid = T2.customerid WHERE T1.currency = 'CZK' GROUP BY SUBSTRING(T2.date FROM 1 FOR 4) ORDER BY SUM(T2.consumption) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1480,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT SUBSTRING(T2.date FROM 5 FOR 2) FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.customerid = T2.customerid WHERE SUBSTRING(T2.date FROM 1 FOR 4) = '2013' AND T1.segment = 'SME' GROUP BY SUBSTRING(T2.date FROM 5 FOR 2) ORDER BY SUM(T2.consumption) DESC NULLS LAST LIMIT 1",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1483,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT SUM(consumption) FROM yearmonth WHERE customerid = 6 AND date BETWEEN '201308' AND '201311'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1484,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT SUM(CASE WHEN country = 'CZE' THEN 1 ELSE 0 END) - SUM(CASE WHEN country = 'SVK' THEN 1 ELSE 0 END) FROM gasstations WHERE segment = 'Discount'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1486,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT SUM(CAST(currency = 'CZK' AS INT)) - SUM(CAST(currency = 'EUR' AS INT)) FROM customers WHERE segment = 'SME'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1490,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.consumption > 46.73 THEN T1.customerid ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T1.customerid), 0) FROM customers AS T1 LEFT JOIN yearmonth AS T2 ON T1.customerid = T2.customerid WHERE T1.segment = 'LAM'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1493,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN consumption > 528.3 THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(customerid), 0) FROM yearmonth WHERE date = '201202'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1505,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT COUNT(DISTINCT T1.customerid) FROM yearmonth AS T1 INNER JOIN customers AS T2 ON T1.customerid = T2.customerid WHERE T2.currency = 'EUR' AND T1.consumption > 1000.00",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1506,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT DISTINCT T3.description FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.gasstationid = T2.gasstationid INNER JOIN products AS T3 ON T1.productid = T3.productid WHERE T2.country = 'CZE'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1507,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT DISTINCT T1.time FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.gasstationid = T2.gasstationid WHERE T2.chainid = 11",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1509,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT COUNT(t.\"transactionid\") FROM \"transactions_1k\" AS t JOIN \"gasstations\" AS g ON t.\"gasstationid\" = g.\"gasstationid\" WHERE g.\"country\" = 'CZE' AND DATE(t.\"date\") > '2012-01-01'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1514,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT DISTINCT T3.currency FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.gasstationid = T2.gasstationid INNER JOIN customers AS T3 ON T1.customerid = T3.customerid WHERE T1.date = '2012-08-24' AND T1.time = '16:25:00'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1515,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT T2.segment FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.customerid = T2.customerid WHERE T1.date = '2012-08-23' AND T1.time = '21:20:00'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1521,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT COUNT(T1.transactionid) FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.gasstationid = T2.gasstationid WHERE T1.date = '2012-08-26' AND T1.time BETWEEN '08:00:00' AND '09:00:00' AND T2.country = 'CZE'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1525,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.currency = 'EUR' THEN T1.customerid ELSE NULL END) AS DOUBLE PRECISION) * 100 / NULLIF(COUNT(DISTINCT T1.customerid), 0) FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.customerid = T2.customerid WHERE T1.date = '2012-08-25'",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1528,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT CAST(SUM(CASE WHEN country = 'SVK' AND segment = 'Premium' THEN 1 ELSE 0 END) AS DOUBLE PRECISION) * 100 / NULLIF(SUM(CASE WHEN country = 'SVK' THEN 1 ELSE 0 END), 0) FROM gasstations",
+   "dev_copy_differs": false
+  },
+  {
+   "question_id": 1533,
+   "db_id": "debit_card_specializing",
+   "gold_sql": "SELECT T2.consumption FROM transactions_1k AS T1 INNER JOIN yearmonth AS T2 ON T1.customerid = T2.customerid WHERE T1.price / NULLIF(T1.amount, 0) > 29.00 AND T1.productid = 5 AND T2.date = '201208'",
+   "dev_copy_differs": false
+  }
+ ],
+ "dropped": [
+  {
+   "question_id": "32",
+   "db_id": "california_schools",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text = integer"
+  },
+  {
+   "question_id": "46",
+   "db_id": "california_schools",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text = integer"
+  },
+  {
+   "question_id": "47",
+   "db_id": "california_schools",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text = integer"
+  },
+  {
+   "question_id": "72",
+   "db_id": "california_schools",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text >= integer"
+  },
+  {
+   "question_id": "87",
+   "db_id": "california_schools",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text = integer"
+  },
+  {
+   "question_id": "125",
+   "db_id": "financial",
+   "reason": "result_differs",
+   "detail": "43 rows vs 43 in SQLite"
+  },
+  {
+   "question_id": "239",
+   "db_id": "toxicology",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "242",
+   "db_id": "toxicology",
+   "reason": "result_differs",
+   "detail": "0 rows vs 75 in SQLite"
+  },
+  {
+   "question_id": "281",
+   "db_id": "toxicology",
+   "reason": "result_differs",
+   "detail": "0 rows vs 8 in SQLite"
+  },
+  {
+   "question_id": "397",
+   "db_id": "card_games",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text = integer"
+  },
+  {
+   "question_id": "518",
+   "db_id": "card_games",
+   "reason": "sqlite_timeout",
+   "detail": "step budget exceeded: interrupted"
+  },
+  {
+   "question_id": "532",
+   "db_id": "codebase_community",
+   "reason": "result_differs",
+   "detail": "4430 rows vs 4430 in SQLite"
+  },
+  {
+   "question_id": "533",
+   "db_id": "codebase_community",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "563",
+   "db_id": "codebase_community",
+   "reason": "result_differs",
+   "detail": "0 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "565",
+   "db_id": "codebase_community",
+   "reason": "result_differs",
+   "detail": "0 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "604",
+   "db_id": "codebase_community",
+   "reason": "pg_error",
+   "detail": "UndefinedColumn: column \"post_count\" does not exist"
+  },
+  {
+   "question_id": "683",
+   "db_id": "codebase_community",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "701",
+   "db_id": "codebase_community",
+   "reason": "sqlite_timeout",
+   "detail": "step budget exceeded: interrupted"
+  },
+  {
+   "question_id": "892",
+   "db_id": "formula_1",
+   "reason": "pg_error",
+   "detail": "GroupingError: column \"d.forename\" must appear in the GROUP BY clause or be used in an aggregate function"
+  },
+  {
+   "question_id": "898",
+   "db_id": "formula_1",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "955",
+   "db_id": "formula_1",
+   "reason": "result_differs",
+   "detail": "25 rows vs 25 in SQLite"
+  },
+  {
+   "question_id": "960",
+   "db_id": "formula_1",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: function avg(text) does not exist"
+  },
+  {
+   "question_id": "963",
+   "db_id": "formula_1",
+   "reason": "pg_error",
+   "detail": "InvalidTextRepresentation: invalid input syntax for type integer: \":3\""
+  },
+  {
+   "question_id": "988",
+   "db_id": "formula_1",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: function avg(text) does not exist"
+  },
+  {
+   "question_id": "994",
+   "db_id": "formula_1",
+   "reason": "pg_error",
+   "detail": "GroupingError: column \"t2.nationality\" must appear in the GROUP BY clause or be used in an aggregate function"
+  },
+  {
+   "question_id": "1031",
+   "db_id": "european_football_2",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1156",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1168",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1171",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1175",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1195",
+   "db_id": "thrombosis_prediction",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1209",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "InvalidColumnReference: for SELECT DISTINCT, ORDER BY expressions must appear in select list"
+  },
+  {
+   "question_id": "1225",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: function string_agg(bigint, unknown) does not exist"
+  },
+  {
+   "question_id": "1227",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1229",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1232",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1235",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1239",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1242",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1243",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1257",
+   "db_id": "thrombosis_prediction",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: text - text"
+  },
+  {
+   "question_id": "1339",
+   "db_id": "student_club",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1380",
+   "db_id": "student_club",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1381",
+   "db_id": "student_club",
+   "reason": "pg_error",
+   "detail": "GroupingError: column \"t1.first_name\" must appear in the GROUP BY clause or be used in an aggregate function"
+  },
+  {
+   "question_id": "1390",
+   "db_id": "student_club",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1410",
+   "db_id": "student_club",
+   "reason": "pg_error",
+   "detail": "GroupingError: column \"t1.first_name\" must appear in the GROUP BY clause or be used in an aggregate function"
+  },
+  {
+   "question_id": "1473",
+   "db_id": "debit_card_specializing",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1476",
+   "db_id": "debit_card_specializing",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1481",
+   "db_id": "debit_card_specializing",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1482",
+   "db_id": "debit_card_specializing",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1498",
+   "db_id": "debit_card_specializing",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1500",
+   "db_id": "debit_card_specializing",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: date ~~ unknown"
+  },
+  {
+   "question_id": "1501",
+   "db_id": "debit_card_specializing",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: date ~~ unknown"
+  },
+  {
+   "question_id": "1524",
+   "db_id": "debit_card_specializing",
+   "reason": "result_differs",
+   "detail": "0 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1526",
+   "db_id": "debit_card_specializing",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  },
+  {
+   "question_id": "1529",
+   "db_id": "debit_card_specializing",
+   "reason": "pg_error",
+   "detail": "UndefinedFunction: operator does not exist: date ~~ unknown"
+  },
+  {
+   "question_id": "1531",
+   "db_id": "debit_card_specializing",
+   "reason": "result_differs",
+   "detail": "1 rows vs 1 in SQLite"
+  }
+ ]
+}

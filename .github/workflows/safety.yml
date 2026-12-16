@@ -1,0 +1,56 @@
+name: Safety suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OFFLINE: "true"
+  T2SQL_PHASE: ci
+
+jobs:
+  safety:
+    name: adversarial suite against the four layers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        # compose.yaml's image, by digest (ADR-021).
+        image: postgres:18.7-trixie@sha256:eb63372c1e05c755f55fa30cbd07aecc443676fc6c0fa90b9002d01537841e1a
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 55440:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s
+          --health-retries 30 --shm-size 256mb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # Grammar, validator, scoping and executor are all local; the suite generates the seeded
+      # SaaS database itself and fails unless no case reaches the database.
+      - run: make safety
+      # The PostgreSQL suite runs every case in the rewrite, rls and both modes (ADR-022).
+      - name: Load the SaaS port into PostgreSQL
+        run: |
+          uv run --frozen python -m text2sql.data.saas.generate
+          uv run --frozen python -m text2sql.data.postgres load --only saas
+      - run: make safety-pg
+      - name: Upload per-layer stop counts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: safety-report
+          path: reports/safety/
+          if-no-files-found: warn

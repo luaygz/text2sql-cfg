@@ -1,0 +1,133 @@
+{
+ "source": "data/bird/mini_dev_postgresql.json vs data/bird/mini_dev_sqlite.json",
+ "gold_check": "PostgreSQL gold on bird_minidev (reader role, clock pinned) against the SQLite gold on the Mini-Dev copy, BIRD set comparison",
+ "counts": {
+  "missing": 2,
+  "result_differs": 25,
+  "same_result": 471,
+  "sqlite_timeout": 2
+ },
+ "question_ids": {
+  "missing": [
+   "119",
+   "120"
+  ],
+  "result_differs": [
+   "12",
+   "31",
+   "32",
+   "125",
+   "532",
+   "533",
+   "563",
+   "565",
+   "683",
+   "788",
+   "879",
+   "955",
+   "1195",
+   "1322",
+   "1339",
+   "1380",
+   "1390",
+   "1410",
+   "1473",
+   "1476",
+   "1481",
+   "1482",
+   "1498",
+   "1529",
+   "1531"
+  ],
+  "sqlite_timeout": [
+   "518",
+   "701"
+  ]
+ },
+ "text_differences": [
+  {
+   "question_id": 402,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "Story Spotlight cards that do not have a text box refers to isStorylight = 1 and isTextless = 0; Percentage = DIVIDE(SUM(count(id) where isStorylight = 1 AND isTextless = 0 ), SUM(count(id))) * 100",
+   "postgres": "Story Spotlight cards that do not have a text box refers to isStorylight = 1 and isTextless = 0; Percentage = DIVIDE(SUM(count(id) where isStorySpotlight = 1 AND isTextless = 0 ), SUM(count(id))) * 100"
+  },
+  {
+   "question_id": 682,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "the most valuable post in 2010 refers to MAX(FavoriteCount) where year(CreationDate) = 2010;",
+   "postgres": "the most valuable post in 2015 refers to MAX(FavoriteCount) where year(CreationDate) = 2010;"
+  },
+  {
+   "question_id": 765,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "stealth power refers to power_name = 'Stealth';",
+   "postgres": "stealth power refers to power_name = 'stealth';"
+  },
+  {
+   "question_id": 937,
+   "field": "question",
+   "whitespace_only": false,
+   "sqlite": "What's the finish time for the driver who ranked second in 2008's AustChineseralian Grand Prix?",
+   "postgres": "What's the finish time for the driver who ranked second in 2008's Chinese Grand Prix?"
+  },
+  {
+   "question_id": 964,
+   "field": "question",
+   "whitespace_only": false,
+   "sqlite": "List out the code for drivers who have nationality in American.",
+   "postgres": "List out the code for drivers who have nationality in America."
+  },
+  {
+   "question_id": 964,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "nationality = 'American'",
+   "postgres": "nationality = 'America'"
+  },
+  {
+   "question_id": 988,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "Full name of the driver refers to drivers.forename and drivers.surname; born between 1980-1985 refers to 1980<= year(dob) <=1985; Average pitstop duration refers to Divide(SUM(duration),COUNT(duration)); shortest average refers to Min(avg(duration));",
+   "postgres": "Full name of the driver refers to drivers.forename and drivers.surname; born between 1980-1985 refers to 1980< year(dob)>1985; Average pitstop duration refers to Divide(SUM(duration),COUNT(duration)); shortest average refers to Min(avg(duration));"
+  },
+  {
+   "question_id": 1175,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "How old the patient refers to SUBTRACT(year(`Examination Date`), year(Birthday)); the highest hemoglobin count refers to MAX(HGB)",
+   "postgres": "How old the patient refers to SUBTRACT(year(`Examination Date`), year(Birthday)); the highest hemoglobin count refers to MAX(HGB); HGB is not NULL;"
+  },
+  {
+   "question_id": 1476,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "Year 2012 can be presented as Between 201201 And 201212; The first 4 strings of the Date values in the yearmonth table can represent year; Difference in Consumption = CZK customers consumption in 2012 - EUR customers consumption in 2012",
+   "postgres": "cast the consumption into float when perform calculation; Year 2012 can be presented as Between 201201 And 201212; The first 4 strings of the Date values in the yearmonth table can represent year; Difference in Consumption = CZK customers consumption in 2012 - EUR customers consumption in 2012"
+  },
+  {
+   "question_id": 1498,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "The first 4 strings of the Date values in the yearmonth table can represent year; The 5th and 6th string of the date can refer to month.",
+   "postgres": "cast the consumption into float when perform calculation; The first 4 strings of the Date values in the yearmonth table can represent year; The 5th and 6th string of the date can refer to month."
+  },
+  {
+   "question_id": 1524,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "'2012/8/24' can be represented by '2012-08-24'",
+   "postgres": "'2012/8/24' can be represented by '2012-08-24'; spent 548.4 refers to price = '548.4' "
+  },
+  {
+   "question_id": 1526,
+   "field": "evidence",
+   "whitespace_only": false,
+   "sqlite": "'2012/8/24' can be represented by '2012-08-24'; Consumption decrease rate = (consumption_2012 - consumption_2013) / consumption_2012",
+   "postgres": "'2012/8/24' can be represented by '2012-08-24'; Consumption decrease rate = (consumption_2012 - consumption_2013) / consumption_2012; paid 634.8 refers to price = '634.8'"
+  }
+ ]
+}

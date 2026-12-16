@@ -1,0 +1,55 @@
+name: MCP server
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # No API key exists in CI; the Python API replays from the committed response cache and a
+  # miss fails the request instead of calling OpenAI.
+  OFFLINE: "true"
+  T2SQL_PHASE: ci
+
+jobs:
+  mcp:
+    name: lint, typecheck, unit and integration tests, Inspector smoke, transcript
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: mcp/.nvmrc
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - name: Generate the seeded SaaS database and its catalog (from the response cache)
+        working-directory: .
+        run: |
+          uv run --frozen python -m text2sql.data.saas.generate
+          uv run --frozen python -m text2sql.catalog build --dataset saas
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Unit and integration tests (integration drives the real Python API)
+        run: npm test
+      - name: MCP Inspector CLI smoke test
+        run: npm run smoke:inspector
+      - name: The committed transcript is what the script produces
+        run: |
+          npm run transcript
+          git diff --exit-code -- ../docs/mcp-transcript.md

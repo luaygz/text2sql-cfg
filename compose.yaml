@@ -1,0 +1,26 @@
+# Local PostgreSQL for the Postgres path (ADR-021). `make data-pg` starts it and loads the data.
+# Published on the host's loopback only. The superuser password is for this throwaway local
+# container; model SQL runs as `t2sql_reader`, never as this user (ADR-022).
+name: text2sql-cfg
+
+services:
+  postgres:
+    image: postgres:18.7-trixie@sha256:eb63372c1e05c755f55fa30cbd07aecc443676fc6c0fa90b9002d01537841e1a
+    environment:
+      POSTGRES_PASSWORD: ${T2SQL_PG_ADMIN_PASSWORD:-postgres}
+      TZ: UTC
+    # Fixed server time zone: timestamptz columns in the BIRD dump render in it (ADR-023).
+    command: ["postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC", "-c", "max_connections=60"]
+    ports:
+      - "127.0.0.1:${T2SQL_PG_PORT:-55440}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    shm_size: 256mb
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

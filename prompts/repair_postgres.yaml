@@ -1,0 +1,41 @@
+name: repair_postgres
+version: "1.0"
+description: >-
+  repair for PostgreSQL grammars (GrammarOptions.dialect = postgres): same sections and turn
+  structure (see repair.yaml); the error section names PostgreSQL as the reporter.
+changelog:
+  - version: "1.0"
+    date: 2026-11-22
+    note: First version, repair 1.2 with "PostgreSQL reported" in the error section.
+sections:
+  error: |
+    Running the query failed. PostgreSQL reported: $detail
+
+  validator: |
+    The query was rejected before it ran by the check every query must pass: $detail
+
+  empty: |
+    The query ran without errors and returned 0 rows.
+
+  empty_detail: |
+    $detail
+
+  value: |
+    The query ran without errors. It compares columns with values that do not occur in them:
+    $detail
+
+  value_hints: |
+    What the database holds for the values the query compares against:
+    $hints
+
+  fix: |
+    Find the cause and call `sql_query` again with a corrected query that answers the question.
+
+  check: |
+    An empty result can be the right answer. It can also mean that a compared value is spelled differently in the data, that a join uses the wrong column, or that a condition is stricter than the question asks. Check the query against the question, the evidence and the schema. If it is right, call `sql_query` with it unchanged; otherwise call it with the corrected query.
+
+  value_check: |
+    The evidence can spell a value differently from the data. If the question means one of the stored values listed, call `sql_query` with the query using that value exactly as stored. If the query is right as it is, call `sql_query` with it unchanged.
+
+  continue: |
+    Call `sql_query` again.
